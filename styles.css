@@ -458,3 +458,7 @@ h2 {
     width: 100%;
   }
 }
+.home-hero h1,
+.home-hero h1 .insight-word {
+  text-transform: none !important;
+}
