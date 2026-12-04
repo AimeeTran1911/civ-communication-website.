@@ -142,6 +142,8 @@ button {
 
 /* LOGO */
 
+/* LOGO */
+
 .logo {
   display: inline-flex;
   align-items: center;
@@ -160,13 +162,13 @@ button {
 .header .logo {
   display: flex;
   align-items: center;
-  width: 330px;
+  width: 220px;
   max-width: 100%;
 }
 
 .header .logo img {
   display: block;
-  width: 330px;
+  width: 220px;
   height: auto;
   max-height: none;
   object-fit: contain;
