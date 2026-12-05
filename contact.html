@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Contact — CIV Communications</title>
-  <meta name="description" content="Start a conversation with CIV Communications across strategy, brand communication, live experiences and digital solutions.">
+  <meta name="description" content="Start a conversation with CIV Communications or submit a summit guest, speaker, sponsor or partnership inquiry.">
   <meta name="theme-color" content="#f4f3ec">
   <meta name="robots" content="index,follow">
   <link rel="canonical" href="https://www.civcommunications.ap.vn/contact.html">
@@ -12,14 +12,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Instrument+Serif:ital@0;1&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=13">
+  <link rel="stylesheet" href="styles.css?v=16">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"ContactPage","name":"Contact CIV Communications","url":"https://www.civcommunications.ap.vn/contact.html","mainEntity":{"@type":"ProfessionalService","name":"CIV Communications","email":"civ.communications01@gmail.com","areaServed":"Worldwide"}}</script>
 </head>
 <body id="top">
 
 <div class="cursor-pill" id="cursorPill" aria-hidden="true">VIEW ↗</div>
 
-<header class="header contact-header" id="siteHeader">
+<header class="header" id="siteHeader">
   <a class="logo" href="index.html" aria-label="CIV Communications home">
     <img src="civ-logo-black.svg" alt="CIV Communications">
   </a>
@@ -40,82 +40,115 @@
   <section class="contact-hero pad">
     <div class="hero-meta-bar">
       <span class="eyebrow mono">CONTACT CIV COMMUNICATIONS</span>
-      <span class="mono">START A CONVERSATION</span>
+      <span class="mono">BRIEF · SUMMIT · PARTNERSHIP</span>
     </div>
 
-    <div class="contact-hero-grid">
-      <div class="contact-hero-left">
-        <h1 class="editorial-h1">Let's find<br>its <em>core.</em></h1>
-      </div>
-      <div class="contact-hero-right">
-        <p class="about-statement">Bring us the question, the ambition or the problem. We start from clarity, uncover the direction and build work with real business value.</p>
-        <div class="direct-mail-box">
-          <span class="mono">DIRECT INQUIRY</span>
-          <a class="direct-mail-link" href="mailto:civ.communications01@gmail.com">civ.communications01@gmail.com <span aria-hidden="true">↗</span></a>
-          <button class="copy-mail-btn mono" id="copyMailBtn" type="button" data-email="civ.communications01@gmail.com">Copy email address</button>
-          <span class="copy-status mono" id="copyStatus" aria-live="polite"></span>
-        </div>
-      </div>
+    <div class="contact-masthead">
+      <h1 class="editorial-h1">Let's build<br>something <em>sharp.</em></h1>
+      <p class="contact-lead">Send a strategic brief, brand commission or summit guest request. Every conversation starts from the real problem—not noise.</p>
     </div>
   </section>
 
   <section class="section-block pad reveal">
-    <div class="section-header-row mono">
-      <span class="num">01</span>
-      <span>INQUIRY BRIEF</span>
-    </div>
-
-    <div class="contact-workspace">
-      <form class="inquiry-form" id="inquiryForm" action="mailto:civ.communications01@gmail.com" method="post" enctype="text/plain">
-        <div class="form-row-2">
-          <div class="field-group">
-            <label class="mono" for="clientName">YOUR NAME *</label>
-            <input id="clientName" name="Name" type="text" placeholder="Enter your name" required>
-          </div>
-          <div class="field-group">
-            <label class="mono" for="clientEmail">YOUR EMAIL *</label>
-            <input id="clientEmail" name="Email" type="email" placeholder="name@company.com" required>
+    <div class="contact-ledger">
+      <div class="ledger-form-col">
+        <div class="ledger-top-bar">
+          <span class="mono"><span class="num">01</span> / SELECT INQUIRY TRACK</span>
+          <div class="form-mode-switch" role="tablist" aria-label="Inquiry type">
+            <button class="mode-tab mono is-active" id="tabGeneral" type="button" role="tab" aria-selected="true" data-mode="general">General Brief</button>
+            <button class="mode-tab mono" id="tabSummit" type="button" role="tab" aria-selected="false" data-mode="summit">Summit Guest &amp; Partner</button>
           </div>
         </div>
 
-        <div class="form-row-2">
-          <div class="field-group">
-            <label class="mono" for="clientCompany">COMPANY / ORGANIZATION</label>
-            <input id="clientCompany" name="Organization" type="text" placeholder="Company or brand name">
+        <form class="inquiry-form" id="inquiryForm" action="mailto:civ.communications01@gmail.com" method="post" enctype="text/plain">
+          <div class="form-row-2">
+            <div class="field-group">
+              <label class="mono" for="clientName">FULL NAME *</label>
+              <input id="clientName" name="Name" type="text" placeholder="Your full name" required>
+            </div>
+            <div class="field-group">
+              <label class="mono" for="clientEmail">WORK EMAIL *</label>
+              <input id="clientEmail" name="Email" type="email" placeholder="name@company.com" required>
+            </div>
           </div>
-          <div class="field-group">
-            <label class="mono" for="clientScope">FOCUS AREA</label>
-            <select id="clientScope" name="Focus Area">
+
+          <div class="form-row-2">
+            <div class="field-group">
+              <label class="mono" for="clientCompany">COMPANY / BRAND *</label>
+              <input id="clientCompany" name="Organization" type="text" placeholder="Company or organization" required>
+            </div>
+            <div class="field-group">
+              <label class="mono" for="clientRole">ROLE / TITLE</label>
+              <input id="clientRole" name="Role" type="text" placeholder="Founder, Director, Lead...">
+            </div>
+          </div>
+
+          <div class="summit-fields" id="summitFields">
+            <div class="summit-badge mono">SUMMIT GUEST &amp; PARTNER DETAILS</div>
+            <div class="form-row-2">
+              <div class="field-group">
+                <label class="mono" for="summitPassType">PARTICIPATION ROLE</label>
+                <select id="summitPassType" name="Summit Participation">
+                  <option value="Executive Delegate / Guest">Executive Delegate / Guest</option>
+                  <option value="Speaker / Panelist">Speaker / Panelist</option>
+                  <option value="Sponsor / Brand Partner">Sponsor / Brand Partner</option>
+                  <option value="Media / Press">Media / Press</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="mono" for="summitEdition">SUMMIT / EDITION</label>
+                <input id="summitEdition" name="Summit Edition" type="text" placeholder="Summit name, city or track">
+              </div>
+            </div>
+          </div>
+
+          <div class="field-group" id="generalScopeGroup">
+            <label class="mono" for="clientScope">SCOPE OF WORK</label>
+            <select id="clientScope" name="Scope of Work">
               <option value="Marketing & Strategy">Marketing &amp; Strategy</option>
               <option value="Brand & Communication">Brand &amp; Communication</option>
               <option value="Events & Experiences">Events &amp; Experiences</option>
               <option value="Digital Solutions">Digital Solutions</option>
-              <option value="Integrated / Custom Brief">Integrated / Custom Brief</option>
+              <option value="Integrated Commission">Integrated Commission</option>
             </select>
+          </div>
+
+          <div class="field-group">
+            <label class="mono" for="clientMessage">CONTEXT, CHALLENGE OR GUEST NOTES *</label>
+            <textarea id="clientMessage" name="Message" rows="5" placeholder="Tell us what you are solving, guest notes or timeline..." required></textarea>
+          </div>
+
+          <div class="form-actions">
+            <button class="pill-btn form-submit-btn" type="submit" id="submitBtn">Send inquiry <b aria-hidden="true">↗</b></button>
+            <span class="mono">Routes to civ.communications01@gmail.com</span>
+          </div>
+          <p class="form-feedback mono" id="formFeedback" aria-live="polite"></p>
+        </form>
+      </div>
+
+      <aside class="ledger-rail-col">
+        <div class="mail-panel" data-cursor="project">
+          <span class="mono">DIRECT EMAIL</span>
+          <a class="mail-panel-link" href="mailto:civ.communications01@gmail.com">civ.communications01@gmail.com <span aria-hidden="true">↗</span></a>
+          <div class="mail-panel-actions">
+            <button class="copy-mail-btn mono" id="copyMailBtn" type="button" data-email="civ.communications01@gmail.com">Copy address</button>
+            <span class="copy-status mono" id="copyStatus" aria-live="polite"></span>
           </div>
         </div>
 
-        <div class="field-group">
-          <label class="mono" for="clientMessage">CHALLENGE &amp; CONTEXT *</label>
-          <textarea id="clientMessage" name="Message" rows="6" placeholder="Share what needs to change, your timeline or what you are building..." required></textarea>
-        </div>
-
-        <div class="form-actions">
-          <button class="pill-btn form-submit-btn" type="submit">Send inquiry <b aria-hidden="true">↗</b></button>
-          <span class="mono">Direct inbox: civ.communications01@gmail.com</span>
-        </div>
-        <p class="form-feedback mono" id="formFeedback" aria-live="polite"></p>
-      </form>
-
-        <div class="detail-card">
-          <span class="mono">BASE &amp; REACH</span>
-          <p class="detail-value">Vietnam / Working globally</p>
-          <p>Operating independently across local and regional markets with intentional execution.</p>
-        </div>
-
-        <div class="detail-card detail-card-lime">
-          <span class="mono">PRINCIPLE</span>
-          <p class="detail-value">Clarity before creativity.<br>Value beyond visibility.</p>
+        <div class="desk-steps">
+          <div class="desk-step-item">
+            <span class="mono">01 / BRIEF</span>
+            <p>Submit general scope or summit guest details with context and timeline.</p>
+          </div>
+          <div class="desk-step-item">
+            <span class="mono">02 / REVIEW</span>
+            <p>We map the core objective, format fit and next steps directly with your team.</p>
+          </div>
+          <div class="desk-step-item">
+            <span class="mono">03 / ACTION</span>
+            <p>Direct follow-up via <strong>civ.communications01@gmail.com</strong>.</p>
+          </div>
         </div>
       </aside>
     </div>
@@ -186,7 +219,6 @@
     });
   }
 
-  // Copy email helper
   const copyBtn = document.getElementById('copyMailBtn');
   const copyStatus = document.getElementById('copyStatus');
   if (copyBtn && copyStatus) {
@@ -194,14 +226,39 @@
       const email = copyBtn.getAttribute('data-email') || 'civ.communications01@gmail.com';
       try {
         await navigator.clipboard.writeText(email);
-        copyStatus.textContent = 'Copied: ' + email;
+        copyStatus.textContent = 'COPIED';
       } catch (err) {
         copyStatus.textContent = email;
       }
     });
   }
 
-  // Compose mailto cleanly on submit
+  const tabGeneral = document.getElementById('tabGeneral');
+  const tabSummit = document.getElementById('tabSummit');
+  const summitFields = document.getElementById('summitFields');
+  const generalScopeGroup = document.getElementById('generalScopeGroup');
+  const submitBtn = document.getElementById('submitBtn');
+  let activeMode = 'general';
+
+  function setMode(mode) {
+    activeMode = mode;
+    const isSummit = mode === 'summit';
+    tabGeneral.classList.toggle('is-active', !isSummit);
+    tabSummit.classList.toggle('is-active', isSummit);
+    tabGeneral.setAttribute('aria-selected', String(!isSummit));
+    tabSummit.setAttribute('aria-selected', String(isSummit));
+    summitFields.classList.toggle('is-visible', isSummit);
+    if (generalScopeGroup) {
+      generalScopeGroup.style.display = isSummit ? 'none' : 'flex';
+    }
+    submitBtn.innerHTML = (isSummit ? 'Submit summit request' : 'Send inquiry') + ' <b aria-hidden="true">↗</b>';
+  }
+
+  if (tabGeneral && tabSummit) {
+    tabGeneral.addEventListener('click', () => setMode('general'));
+    tabSummit.addEventListener('click', () => setMode('summit'));
+  }
+
   const form = document.getElementById('inquiryForm');
   const feedback = document.getElementById('formFeedback');
   if (form) {
@@ -210,16 +267,34 @@
       const name = document.getElementById('clientName').value.trim();
       const email = document.getElementById('clientEmail').value.trim();
       const org = document.getElementById('clientCompany').value.trim();
+      const role = document.getElementById('clientRole').value.trim();
       const scope = document.getElementById('clientScope').value;
+      const summitPass = document.getElementById('summitPassType').value;
+      const summitEdition = document.getElementById('summitEdition').value.trim();
       const msg = document.getElementById('clientMessage').value.trim();
 
-      const subject = encodeURIComponent(`[CIV Inquiry] ${scope} — ${name}`);
-      const body = encodeURIComponent(
-        `Name: ${name}\nEmail: ${email}\nOrganization: ${org || 'N/A'}\nFocus Area: ${scope}\n\nMessage:\n${msg}`
-      );
-      window.location.href = `mailto:civ.communications01@gmail.com?subject=${subject}&body=${body}`;
+      const tag = activeMode === 'summit' ? '[CIV Summit]' : '[CIV Brief]';
+      const subject = encodeURIComponent(`${tag} ${org} — ${name}`);
+      const lines = [
+        `Inquiry Track: ${activeMode === 'summit' ? 'Summit Guest & Partner' : 'General Brief'}`,
+        `Name: ${name}`,
+        `Email: ${email}`,
+        `Company / Brand: ${org}`,
+        `Role: ${role || 'N/A'}`
+      ];
+
+      if (activeMode === 'summit') {
+        lines.push(`Participation Role: ${summitPass}`);
+        lines.push(`Summit / Edition: ${summitEdition || 'N/A'}`);
+      } else {
+        lines.push(`Scope of Work: ${scope}`);
+      }
+
+      lines.push('', 'Notes:', msg);
+
+      window.location.href = `mailto:civ.communications01@gmail.com?subject=${subject}&body=${encodeURIComponent(lines.join('\n'))}`;
       if (feedback) {
-        feedback.textContent = 'Opening your mail client to civ.communications01@gmail.com...';
+        feedback.textContent = 'OPENING MAIL CLIENT → civ.communications01@gmail.com';
       }
     });
   }
