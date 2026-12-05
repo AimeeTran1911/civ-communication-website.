@@ -1536,3 +1536,90 @@ textarea {
     grid-template-columns: 1fr;
   }
 }
+/* Box nền đen (#121312) — chữ trắng (#ffffff) */
+.cap-card,
+.cap-card.cap-lime,
+.cap-card.cap-photo,
+.pillar-card,
+.pillar-card.pillar-card-lime,
+.kw-row,
+.kw-row.kw-row-lime,
+.civ-flow-banner,
+.direct-mail-box,
+.detail-card,
+.detail-card.detail-card-lime,
+.summit-fields,
+.mode-tab {
+  background: var(--ink) !important;
+  color: var(--white) !important;
+  border-color: rgba(255, 255, 255, 0.2) !important;
+}
+
+.cap-card h3,
+.cap-card .cap-summary,
+.cap-card .cap-foot,
+.cap-card .cap-foot b,
+.pillar-card h2,
+.pillar-card p,
+.kw-row .kw-word,
+.kw-row .kw-desc,
+.civ-flow-sequence,
+.civ-flow-caption,
+.direct-mail-box .mono,
+.detail-card .mono,
+.detail-card .detail-value,
+.detail-card p,
+.summit-fields label {
+  color: var(--white) !important;
+}
+
+.mode-tab.is-active {
+  background: var(--white) !important;
+  color: var(--ink) !important;
+  border-color: var(--white) !important;
+}
+
+.direct-mail-link,
+.detail-card a.detail-value,
+.flow-arrow {
+  color: var(--acid) !important;
+}
+
+.flow-highlight {
+  background: var(--white) !important;
+  color: var(--ink) !important;
+  border-color: var(--white) !important;
+}
+
+/* Input / select / textarea trong box tối */
+.field-group input,
+.field-group select,
+.field-group textarea {
+  background: #1b1d1c;
+  color: var(--white);
+  border-color: rgba(255, 255, 255, 0.24);
+}
+
+.field-group input::placeholder,
+.field-group textarea::placeholder {
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.field-group input:focus,
+.field-group select:focus,
+.field-group textarea:focus {
+  background: #232624;
+  color: var(--white);
+  border-color: var(--white);
+}
+
+.copy-mail-btn {
+  color: var(--white);
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.copy-mail-btn:hover {
+  background: var(--white);
+  color: var(--ink);
+  border-color: var(--white);
+}
