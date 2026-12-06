@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Instrument+Serif:ital@0;1&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=19">
+  <link rel="stylesheet" href="styles.css?v=20">
 </head>
 <body id="top">
 
@@ -258,19 +258,23 @@
     }, { passive: true });
   }
 
-  // All images sit directly in the same folder as work.html ("website/")
+  // Images are placed directly in the same folder as work.html ("website/")
   const imgFolder = '';
-  const exts = ['.jpg', '.jpeg', '.png', '.webp'];
+  const exts = ['.jpg', '.jpeg', '.png', '.webp', '.JPG', '.JPEG', '.PNG', '.WEBP'];
+
+  function buildImgUrl(baseName, ext) {
+    return `${imgFolder}${encodeURIComponent(baseName + ext)}`;
+  }
 
   function loadWithFallback(imgEl, baseName, onFail) {
     let idx = 0;
-    imgEl.src = `${imgFolder}${baseName}${exts[idx]}`;
+    imgEl.src = buildImgUrl(baseName, exts[idx]);
     imgEl.addEventListener('error', () => {
       idx += 1;
       if (idx < exts.length) {
-        imgEl.src = `${imgFolder}${baseName}${exts[idx]}`;
+        imgEl.src = buildImgUrl(baseName, exts[idx]);
       } else if (typeof onFail === 'function') {
-        onFail();
+        onFail(`${baseName}.jpg`);
       }
     });
   }
@@ -342,9 +346,9 @@
       cap.className = 'mono';
       cap.textContent = `${String(i).padStart(2, '0')} / ${fileBase}`;
 
-      loadWithFallback(img, fileBase, () => {
+      loadWithFallback(img, fileBase, (expectedFile) => {
         item.classList.add('is-placeholder');
-        cap.textContent = `${String(i).padStart(2, '0')} / ${fileBase} (awaiting image)`;
+        cap.textContent = `MISSING: ${expectedFile}`;
       });
 
       item.appendChild(img);
@@ -389,10 +393,19 @@
       const coverImg = document.createElement('img');
       coverImg.alt = `${title} — ${prefix}1`;
       coverImg.loading = 'lazy';
-      loadWithFallback(coverImg, `${prefix}1`, () => {
+
+      const missingNote = document.createElement('span');
+      missingNote.className = 'mono';
+      missingNote.style.cssText = 'position:absolute;inset:0;display:none;align-items:center;justify-content:center;padding:16px;text-align:center;color:rgba(255,255,255,0.72);';
+
+      loadWithFallback(coverImg, `${prefix}1`, (expectedFile) => {
         media.classList.add('is-no-photo');
+        missingNote.textContent = `FILE NOT FOUND: ${expectedFile}`;
+        missingNote.style.display = 'flex';
       });
+
       media.prepend(coverImg);
+      media.appendChild(missingNote);
     }
 
     card.addEventListener('click', () => openProjectDrawer(card));
