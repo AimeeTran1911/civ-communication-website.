@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Instrument+Serif:ital@0;1&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=22">
+  <link rel="stylesheet" href="styles.css?v=23">
 </head>
 <body id="top">
 
@@ -61,6 +61,7 @@
         data-num="01"
         data-title="AEAS"
         data-scope="Production | Media | On-site Execution"
+        data-folder="AEAS/"
         data-prefix="AEAS-"
         data-count="4"
         data-range-label="AEAS-1 to AEAS-4">
@@ -78,6 +79,7 @@
         data-num="02"
         data-title="Brand. Story. AI"
         data-scope="Media | On-site Execution"
+        data-folder="Brand. Story. AI/"
         data-prefix="BRAND. STORY. AI-"
         data-count="8"
         data-range-label="BRAND. STORY. AI-1 to BRAND. STORY. AI-8">
@@ -95,6 +97,7 @@
         data-num="03"
         data-title="Chelsea Watch Party"
         data-scope="Production | On-site Execution"
+        data-folder="Chelsea Watch Party/"
         data-prefix="Chelsea-2024-"
         data-count="11"
         data-range-label="Chelsea-2024-1 to Chelsea-2024-11">
@@ -112,6 +115,7 @@
         data-num="04"
         data-title="2025 Tet Decoration"
         data-scope="Conceptualization | Design | Production"
+        data-folder="2025 Tet Decoration/"
         data-prefix="2025-Tet Deco-"
         data-count="4"
         data-range-label="2025-Tet Deco-1 to 2025-Tet Deco-4">
@@ -129,6 +133,7 @@
         data-num="05"
         data-title="2024 Lighting Ceremony"
         data-scope="Conceptualization | Design | End-to-End Event Management | Production | Media | On-site Execution"
+        data-folder="2024 Lighting Ceremony/"
         data-prefix="Lighting-Ceremony-"
         data-count="8"
         data-range-label="Lighting-Ceremony-1 to Lighting-Ceremony-8">
@@ -146,6 +151,7 @@
         data-num="06"
         data-title="ORSN 7th Birthday Party"
         data-scope="Conceptualization | Design | End-to-End Event Management | Production | Media | On-site Execution"
+        data-folder="ORSN 7th Birthday Party/"
         data-prefix="ORSN-7th-Birthday-Party-"
         data-count="8"
         data-range-label="ORSN-7th-Birthday-Party-1 to ORSN-7th-Birthday-Party-8">
@@ -258,23 +264,24 @@
     }, { passive: true });
   }
 
-  // Images are placed directly in the same folder as work.html ("website/")
-  const imgFolder = '';
   const exts = ['.JPEG', '.jpeg', '.JPG', '.jpg', '.PNG', '.png', '.WEBP', '.webp'];
 
-  function buildImgUrl(baseName, ext) {
-    return `${imgFolder}${encodeURIComponent(baseName + ext)}`;
+  function buildImgUrl(folder, baseName, ext) {
+    const cleanFolder = folder
+      ? folder.split('/').filter(Boolean).map(seg => encodeURIComponent(seg)).join('/') + '/'
+      : '';
+    return `${cleanFolder}${encodeURIComponent(baseName + ext)}`;
   }
 
-  function loadWithFallback(imgEl, baseName, onFail) {
+  function loadWithFallback(imgEl, folder, baseName, onFail) {
     let idx = 0;
-    imgEl.src = buildImgUrl(baseName, exts[idx]);
+    imgEl.src = buildImgUrl(folder, baseName, exts[idx]);
     imgEl.addEventListener('error', () => {
       idx += 1;
       if (idx < exts.length) {
-        imgEl.src = buildImgUrl(baseName, exts[idx]);
+        imgEl.src = buildImgUrl(folder, baseName, exts[idx]);
       } else if (typeof onFail === 'function') {
-        onFail(`${baseName}.JPEG`);
+        onFail(`${folder || ''}${baseName}.JPEG`);
       }
     });
   }
@@ -321,6 +328,7 @@
     const num = card.getAttribute('data-num') || '';
     const title = card.getAttribute('data-title') || '';
     const scope = card.getAttribute('data-scope') || '';
+    const folder = card.getAttribute('data-folder') || '';
     const prefix = card.getAttribute('data-prefix') || '';
     const count = parseInt(card.getAttribute('data-count'), 10) || 0;
     const rangeLabel = card.getAttribute('data-range-label') || '';
@@ -346,7 +354,7 @@
       cap.className = 'mono';
       cap.textContent = `${String(i).padStart(2, '0')} / ${fileBase}`;
 
-      loadWithFallback(img, fileBase, (expectedFile) => {
+      loadWithFallback(img, folder, fileBase, (expectedFile) => {
         item.classList.add('is-placeholder');
         cap.textContent = `MISSING: ${expectedFile}`;
       });
@@ -385,6 +393,7 @@
   // Render image #1 as cover on each project card
   document.querySelectorAll('.work-card').forEach((card) => {
     attachHoverCursor(card);
+    const folder = card.getAttribute('data-folder') || '';
     const prefix = card.getAttribute('data-prefix');
     const title = card.getAttribute('data-title') || '';
     const media = card.querySelector('[data-cover]');
@@ -398,7 +407,7 @@
       missingNote.className = 'mono';
       missingNote.style.cssText = 'position:absolute;inset:0;display:none;align-items:center;justify-content:center;padding:16px;text-align:center;color:rgba(255,255,255,0.72);';
 
-      loadWithFallback(coverImg, `${prefix}1`, (expectedFile) => {
+      loadWithFallback(coverImg, folder, `${prefix}1`, (expectedFile) => {
         media.classList.add('is-no-photo');
         missingNote.textContent = `FILE NOT FOUND: ${expectedFile}`;
         missingNote.style.display = 'flex';
