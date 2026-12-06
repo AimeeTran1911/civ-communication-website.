@@ -31,15 +31,18 @@
       --acid: #d8f256;
       --white: #ffffff;
       --pad: clamp(20px, 5vw, 84px);
-      --header-h: 156px;
+      --header-h: 120px;
       --ease-editorial: cubic-bezier(0.19, 1, 0.22, 1);
     }
 
-    * { box-sizing: border-box; }
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
 
     html {
       scroll-behavior: smooth;
-      scroll-padding-top: 100px;
+      scroll-padding-top: 96px;
+      overflow-x: hidden;
     }
 
     body {
@@ -50,6 +53,7 @@
       line-height: 1.58;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
+      width: 100%;
     }
 
     /* Subtle Paper Grain Overlay */
@@ -64,8 +68,15 @@
       background-size: 16px 16px;
     }
 
-    a { color: inherit; text-decoration: none; }
-    ::selection { background: var(--acid); color: var(--ink); }
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    ::selection {
+      background: var(--acid);
+      color: var(--ink);
+    }
 
     .mono {
       font-family: 'DM Mono', monospace;
@@ -77,6 +88,17 @@
     .pad {
       padding-left: var(--pad);
       padding-right: var(--pad);
+    }
+
+    /* Standardize Arrow Icons & Touch Alignment */
+    .arrow-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      flex-shrink: 0;
+      font-style: normal;
+      font-weight: 400;
     }
 
     /* Custom Cursor Follower (Desktop) */
@@ -112,28 +134,29 @@
       border: 1px solid var(--ink);
     }
 
-    /* Smart Shrinking Editorial Header */
+    /* Unified Sticky Editorial Navbar */
     .header {
       position: sticky;
       top: 0;
       z-index: 50;
       min-height: var(--header-h);
-      padding: 16px var(--pad);
+      padding: 14px var(--pad);
       display: grid;
       grid-template-columns: auto 1fr auto;
       align-items: center;
-      gap: 32px;
-      background: rgba(244, 243, 236, 0.88);
+      gap: 28px;
+      background: rgba(244, 243, 236, 0.92);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border-bottom: 1px solid var(--hairline);
-      transition: min-height 0.4s var(--ease-editorial), padding 0.4s var(--ease-editorial);
+      transition: min-height 0.4s var(--ease-editorial), padding 0.4s var(--ease-editorial), background 0.3s ease;
     }
 
     .header.is-scrolled {
       min-height: 78px;
       padding-top: 10px;
       padding-bottom: 10px;
+      background: rgba(244, 243, 236, 0.96);
     }
 
     .scroll-progress {
@@ -149,31 +172,37 @@
     .logo {
       display: inline-flex;
       align-items: center;
+      min-height: 44px;
     }
 
     .logo img {
-      height: 132px;
+      height: 92px;
       width: auto;
       display: block;
       transition: height 0.4s var(--ease-editorial);
     }
 
     .header.is-scrolled .logo img {
-      height: 54px;
+      height: 52px;
     }
 
     .header nav {
       display: flex;
       justify-content: center;
-      gap: 42px;
+      align-items: center;
+      gap: 36px;
     }
 
     .header nav a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 8px 2px;
       font-size: 13px;
       font-weight: 500;
       color: var(--ink-soft);
       position: relative;
-      padding: 4px 0;
       transition: color 0.25s ease;
     }
 
@@ -181,7 +210,7 @@
       content: "";
       position: absolute;
       left: 0;
-      bottom: 0;
+      bottom: 6px;
       width: 100%;
       height: 1.5px;
       background: var(--cobalt);
@@ -206,6 +235,7 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
+      white-space: nowrap;
     }
 
     .status-dot {
@@ -214,13 +244,16 @@
       border-radius: 50%;
       background: var(--cobalt);
       box-shadow: 0 0 0 4px rgba(36, 72, 216, 0.14);
+      flex-shrink: 0;
     }
 
-    .menu-toggle { display: none; }
+    .menu-toggle {
+      display: none;
+    }
 
     /* Hero — 12-Col Architectural Grid */
     .hero {
-      padding-top: 34px;
+      padding-top: 28px;
       padding-bottom: 36px;
       min-height: calc(100svh - var(--header-h));
       display: flex;
@@ -234,7 +267,9 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding-bottom: 20px;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-bottom: 18px;
       border-bottom: 1px solid var(--hairline);
     }
 
@@ -248,17 +283,19 @@
       grid-template-columns: repeat(12, 1fr);
       gap: 24px;
       align-items: end;
-      margin: 5vh 0 4vh;
+      margin: clamp(28px, 4.5vh, 52px) 0 clamp(24px, 3.5vh, 42px);
     }
 
     .hero-title-wrap {
       grid-column: 1 / 10;
+      min-width: 0;
     }
 
     .hero h1 {
-      font: 700 clamp(56px, 9.4vw, 144px)/0.88 'Manrope', sans-serif;
-      letter-spacing: -0.065em;
+      font: 700 clamp(44px, 8.6vw, 136px)/0.9 'Manrope', sans-serif;
+      letter-spacing: -0.06em;
       margin: 0;
+      overflow-wrap: break-word;
     }
 
     .outline-word {
@@ -266,8 +303,14 @@
       -webkit-text-stroke: 1.5px var(--ink);
     }
 
-    .accent-word {
+    .insight-highlight {
       color: var(--cobalt);
+      background: linear-gradient(180deg, transparent 58%, rgba(36, 72, 216, 0.14) 58%);
+      padding: 0 4px;
+    }
+
+    .accent-word {
+      color: var(--ink);
     }
 
     .hero-side-rail {
@@ -277,11 +320,12 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 28px;
+      gap: 24px;
+      min-width: 0;
     }
 
     .hero-side-rail p {
-      font-size: 13px;
+      font-size: 13.5px;
       color: var(--ink-soft);
       margin: 0;
       line-height: 1.65;
@@ -292,14 +336,14 @@
       grid-template-columns: repeat(12, 1fr);
       gap: 24px;
       align-items: end;
-      padding-top: 28px;
+      padding-top: 24px;
       border-top: 1px solid var(--hairline);
     }
 
     .lead {
       grid-column: 1 / 8;
-      font-size: clamp(18px, 1.7vw, 24px);
-      line-height: 1.45;
+      font-size: clamp(17px, 1.65vw, 23px);
+      line-height: 1.48;
       letter-spacing: -0.02em;
       margin: 0;
       color: var(--ink);
@@ -310,20 +354,22 @@
       display: flex;
       justify-content: flex-end;
       align-items: center;
-      gap: 28px;
+      gap: 24px;
     }
 
     .circle-link {
-      width: 128px;
-      height: 128px;
+      width: 124px;
+      height: 124px;
+      min-width: 44px;
+      min-height: 44px;
       border-radius: 50%;
       border: 1px solid var(--ink);
-      display: flex;
+      display: inline-flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       gap: 6px;
-      font-size: 11px;
+      font-size: 11.5px;
       line-height: 1.25;
       text-align: center;
       background: var(--bg);
@@ -331,7 +377,9 @@
       will-change: transform;
     }
 
-    .circle-link b { font-size: 19px; font-weight: 400; }
+    .circle-link .arrow-icon {
+      font-size: 18px;
+    }
 
     .circle-link:hover {
       background: var(--acid);
@@ -354,7 +402,7 @@
     .ticker-track {
       display: flex;
       align-items: center;
-      gap: 40px;
+      gap: 36px;
       width: max-content;
       font: 500 11px/1 'DM Mono', monospace;
       letter-spacing: 0.14em;
@@ -369,8 +417,8 @@
 
     /* Editorial Sections */
     .section-block {
-      padding-top: clamp(88px, 10vw, 148px);
-      padding-bottom: clamp(88px, 10vw, 148px);
+      padding-top: clamp(72px, 9vw, 140px);
+      padding-bottom: clamp(72px, 9vw, 140px);
       border-bottom: 1px solid var(--hairline);
     }
 
@@ -378,9 +426,10 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 12px;
       padding-bottom: 18px;
       border-bottom: 1px solid var(--hairline);
-      margin-bottom: clamp(44px, 5vw, 72px);
+      margin-bottom: clamp(36px, 4.5vw, 68px);
     }
 
     .section-header-row .num { color: var(--cobalt); font-weight: 500; }
@@ -396,13 +445,15 @@
     .pov-title {
       grid-column: 1 / 7;
       position: sticky;
-      top: 110px;
+      top: 104px;
+      min-width: 0;
     }
 
     .editorial-h2 {
-      font: 600 clamp(38px, 5.4vw, 78px)/1.02 'Manrope', sans-serif;
-      letter-spacing: -0.055em;
+      font: 600 clamp(34px, 5vw, 76px)/1.03 'Manrope', sans-serif;
+      letter-spacing: -0.05em;
       margin: 0;
+      overflow-wrap: break-word;
     }
 
     .editorial-h2 em,
@@ -418,59 +469,64 @@
     .pov-body {
       grid-column: 8 / 13;
       padding-top: 8px;
+      min-width: 0;
     }
 
     .large-copy {
-      font-size: clamp(22px, 2.1vw, 30px);
-      line-height: 1.32;
+      font-size: clamp(20px, 2vw, 29px);
+      line-height: 1.34;
       letter-spacing: -0.03em;
-      margin: 0 0 24px;
+      margin: 0 0 22px;
     }
 
     .pov-body p:not(.large-copy) {
       font-size: 15px;
       line-height: 1.8;
       color: var(--ink-soft);
-      margin: 0 0 28px;
+      margin: 0 0 26px;
     }
 
     .arrow-link {
       display: inline-flex;
       align-items: center;
-      gap: 20px;
+      gap: 16px;
+      min-height: 44px;
       font-size: 13px;
       font-weight: 500;
-      padding-bottom: 8px;
+      padding-bottom: 6px;
       border-bottom: 1px solid var(--ink);
       transition: gap 0.3s var(--ease-editorial), border-color 0.25s ease;
     }
 
-    .arrow-link b { color: var(--cobalt); font-size: 17px; font-weight: 400; }
-    .arrow-link:hover { gap: 32px; border-color: var(--cobalt); }
+    .arrow-link .arrow-icon { color: var(--cobalt); font-size: 17px; }
+    .arrow-link:hover { gap: 26px; border-color: var(--cobalt); }
 
     /* 02 — Interactive Accordion Capabilities Grid */
     .head-split {
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
-      gap: 32px;
-      margin-bottom: 52px;
+      gap: 28px;
+      margin-bottom: 48px;
+      flex-wrap: wrap;
     }
 
     .cap-accordion {
       display: flex;
       gap: 14px;
-      min-height: 410px;
+      min-height: 400px;
     }
 
     .cap-card {
       flex: 1;
+      min-width: 0;
       border: 1px solid var(--hairline-strong);
       background: var(--bg-alt);
-      padding: 28px 26px;
+      padding: 26px 24px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      gap: 24px;
       transition: flex 0.55s var(--ease-editorial), background 0.35s ease, opacity 0.35s ease;
       position: relative;
       overflow: hidden;
@@ -480,9 +536,9 @@
     .cap-accordion .cap-card:hover { flex: 1.42; opacity: 1; }
 
     .cap-card h3 {
-      font: 600 clamp(24px, 2.3vw, 34px)/1.06 'Manrope', sans-serif;
-      letter-spacing: -0.045em;
-      margin: 22px 0 14px;
+      font: 600 clamp(22px, 2.2vw, 32px)/1.08 'Manrope', sans-serif;
+      letter-spacing: -0.04em;
+      margin: 18px 0 12px;
     }
 
     .cap-summary {
@@ -497,27 +553,28 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 12px;
       padding-top: 16px;
       border-top: 1px solid var(--hairline);
     }
 
-    .cap-foot b { font-size: 18px; color: var(--cobalt); font-weight: 400; }
+    .cap-foot .arrow-icon { font-size: 18px; color: var(--cobalt); }
 
     .cap-dark { background: var(--ink); color: var(--bg); }
     .cap-dark .cap-summary { color: #b7b8af; }
     .cap-dark .cap-foot { border-top-color: rgba(244, 243, 236, 0.16); }
-    .cap-dark .cap-foot b { color: var(--acid); }
+    .cap-dark .cap-foot .arrow-icon { color: var(--acid); }
 
     .cap-lime { background: var(--acid); color: var(--ink); }
 
     .cap-photo {
-      background: linear-gradient(165deg, rgba(18, 19, 18, 0.28), rgba(18, 19, 18, 0.86)),
+      background: linear-gradient(165deg, rgba(18, 19, 18, 0.34), rgba(18, 19, 18, 0.88)),
                   url('https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=900&q=85') center/cover;
       color: var(--white);
     }
-    .cap-photo .cap-summary { color: rgba(255, 255, 255, 0.86); }
+    .cap-photo .cap-summary { color: rgba(255, 255, 255, 0.88); }
     .cap-photo .cap-foot { border-top-color: rgba(255, 255, 255, 0.22); }
-    .cap-photo .cap-foot b { color: var(--acid); }
+    .cap-photo .cap-foot .arrow-icon { color: var(--acid); }
 
     /* 03 — Staggered Editorial Showcase */
     .work-band { background: var(--bg-alt); }
@@ -537,8 +594,8 @@
       align-items: start;
     }
 
-    .work-col-main { grid-column: 1 / 8; }
-    .work-col-side { grid-column: 8 / 13; margin-top: 104px; }
+    .work-col-main { grid-column: 1 / 8; min-width: 0; }
+    .work-col-side { grid-column: 8 / 13; margin-top: 96px; min-width: 0; }
 
     .project-frame {
       position: relative;
@@ -552,8 +609,8 @@
       background: #1c1e1d;
     }
 
-    .work-col-main .project-frame { aspect-ratio: 16 / 10; min-height: 440px; }
-    .work-col-side .project-frame { aspect-ratio: 4 / 5; min-height: 440px; }
+    .work-col-main .project-frame { aspect-ratio: 16 / 10; min-height: 400px; }
+    .work-col-side .project-frame { aspect-ratio: 4 / 5; min-height: 400px; }
 
     .project-frame::before {
       content: "";
@@ -582,21 +639,21 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      color: rgba(255, 255, 255, 0.9);
+      color: rgba(255, 255, 255, 0.92);
     }
 
     .frame-title {
-      font: 700 clamp(36px, 4.6vw, 68px)/0.94 'Manrope', sans-serif;
-      letter-spacing: -0.055em;
+      font: 700 clamp(32px, 4.4vw, 64px)/0.96 'Manrope', sans-serif;
+      letter-spacing: -0.05em;
     }
 
     .project-meta {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      padding-top: 18px;
+      gap: 16px;
+      padding: 18px 0;
       border-bottom: 1px solid var(--hairline);
-      padding-bottom: 18px;
     }
 
     .project-meta h3 {
@@ -606,41 +663,51 @@
     }
 
     .project-meta p { color: var(--muted); margin: 0; }
-    .project-meta > span { color: var(--cobalt); }
+    .project-meta > span {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      color: var(--cobalt);
+      flex-shrink: 0;
+    }
 
     .work-footer-bar {
-      margin-top: 64px;
+      margin-top: 56px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 20px;
+      flex-wrap: wrap;
     }
 
     .pill-btn {
       display: inline-flex;
       align-items: center;
-      gap: 42px;
-      padding: 15px 24px;
+      justify-content: space-between;
+      gap: 32px;
+      min-height: 48px;
+      padding: 14px 24px;
       border-radius: 999px;
       border: 1px solid var(--ink);
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 500;
-      transition: background 0.3s var(--ease-editorial), color 0.3s ease;
+      transition: background 0.3s var(--ease-editorial), color 0.3s ease, border-color 0.3s ease;
     }
 
-    .pill-btn b { color: var(--cobalt); font-size: 17px; font-weight: 400; }
+    .pill-btn .arrow-icon { color: var(--cobalt); font-size: 17px; }
     .pill-btn:hover { background: var(--ink); color: var(--bg); }
-    .pill-btn:hover b { color: var(--acid); }
+    .pill-btn:hover .arrow-icon { color: var(--acid); }
 
     /* 04 — Interactive Practice Index */
     .index-list { border-top: 1px solid var(--hairline-strong); }
 
     .index-row {
       display: grid;
-      grid-template-columns: 80px 1.2fr 1.6fr 40px;
-      gap: 24px;
+      grid-template-columns: 72px 1.2fr 1.6fr 44px;
+      gap: 20px;
       align-items: center;
-      padding: 28px 16px;
+      min-height: 44px;
+      padding: 26px 16px;
       border-bottom: 1px solid var(--hairline);
       position: relative;
       transition: transform 0.35s var(--ease-editorial), background 0.3s ease;
@@ -667,19 +734,27 @@
 
     .index-num { color: var(--cobalt); font-weight: 500; }
     .index-row h3 {
-      font: 600 clamp(20px, 2.1vw, 28px)/1.15 'Manrope', sans-serif;
+      font: 600 clamp(19px, 2vw, 27px)/1.18 'Manrope', sans-serif;
       letter-spacing: -0.035em;
       margin: 0;
     }
     .index-row p { font-size: 13.5px; color: var(--ink-soft); margin: 0; }
-    .index-arrow { text-align: right; font-size: 16px; transition: transform 0.3s ease; }
+    .index-arrow {
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-end;
+      min-width: 44px;
+      min-height: 44px;
+      font-size: 17px;
+      transition: transform 0.3s ease, color 0.3s ease;
+    }
     .index-row:hover .index-arrow { transform: translate(3px, -3px); color: var(--cobalt); }
 
     /* Statement Band */
     .statement {
       background: var(--acid);
-      padding-top: clamp(76px, 8vw, 120px);
-      padding-bottom: clamp(76px, 8vw, 120px);
+      padding-top: clamp(72px, 8vw, 118px);
+      padding-bottom: clamp(72px, 8vw, 118px);
       position: relative;
       overflow: hidden;
     }
@@ -687,22 +762,24 @@
     .statement .eyebrow { color: #39401f; }
 
     .statement p {
-      font: 600 clamp(40px, 6.2vw, 88px)/1 'Manrope', sans-serif;
-      letter-spacing: -0.06em;
-      margin: 44px 0 0;
+      font: 600 clamp(34px, 5.8vw, 84px)/1.02 'Manrope', sans-serif;
+      letter-spacing: -0.055em;
+      margin: 36px 0 0;
       max-width: 1120px;
       position: relative;
       z-index: 1;
+      overflow-wrap: break-word;
     }
 
     .statement-watermark {
       position: absolute;
       right: 3%;
-      bottom: -60px;
-      font: 800 260px/0.82 'Manrope', sans-serif;
-      letter-spacing: -0.12em;
+      bottom: -56px;
+      font: 800 clamp(140px, 20vw, 260px)/0.82 'Manrope', sans-serif;
+      letter-spacing: -0.1em;
       color: rgba(18, 19, 18, 0.06);
       pointer-events: none;
+      user-select: none;
     }
 
     .statement-watermark span { color: var(--cobalt); }
@@ -711,21 +788,22 @@
     .contact-band {
       background: var(--ink);
       color: var(--bg);
-      padding-top: clamp(92px, 10vw, 140px);
-      padding-bottom: clamp(92px, 10vw, 140px);
+      padding-top: clamp(80px, 10vw, 136px);
+      padding-bottom: clamp(80px, 10vw, 136px);
       display: grid;
       grid-template-columns: repeat(12, 1fr);
       gap: 32px;
       align-items: end;
     }
 
-    .contact-left { grid-column: 1 / 8; }
+    .contact-left { grid-column: 1 / 8; min-width: 0; }
     .contact-band .eyebrow { color: var(--acid); }
 
     .contact-band h2 {
-      font: 600 clamp(56px, 8vw, 118px)/0.92 'Manrope', sans-serif;
-      letter-spacing: -0.065em;
-      margin: 28px 0 0;
+      font: 600 clamp(44px, 7.6vw, 114px)/0.94 'Manrope', sans-serif;
+      letter-spacing: -0.06em;
+      margin: 24px 0 0;
+      overflow-wrap: break-word;
     }
 
     .contact-band h2 em { color: var(--acid); }
@@ -736,6 +814,7 @@
       flex-direction: column;
       align-items: flex-start;
       gap: 24px;
+      min-width: 0;
     }
 
     .contact-right p {
@@ -747,9 +826,9 @@
     }
 
     .pill-light { border-color: var(--bg); color: var(--bg); }
-    .pill-light b { color: var(--acid); }
+    .pill-light .arrow-icon { color: var(--acid); }
     .pill-light:hover { background: var(--acid); border-color: var(--acid); color: var(--ink); }
-    .pill-light:hover b { color: var(--ink); }
+    .pill-light:hover .arrow-icon { color: var(--ink); }
 
     /* Footer */
     .footer {
@@ -762,7 +841,7 @@
       border-top: 1px solid var(--hairline);
     }
 
-    .footer .logo img { height: 132px; }
+    .footer .logo img { height: 92px; }
 
     .footer-tag {
       font: 600 18px/1.32 'Manrope', sans-serif;
@@ -772,18 +851,27 @@
     .footer-links {
       display: flex;
       justify-content: flex-end;
-      gap: 24px;
+      align-items: center;
+      gap: 18px 24px;
       flex-wrap: wrap;
     }
 
-    .footer-links a { font-size: 12px; font-weight: 500; color: var(--ink-soft); }
+    .footer-links a {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      min-height: 44px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--ink-soft);
+    }
     .footer-links a:hover { color: var(--cobalt); }
 
     .footer-bottom {
       grid-column: 1 / -1;
       border-top: 1px solid var(--hairline);
       padding-top: 20px;
-      margin-top: 28px;
+      margin-top: 24px;
       display: flex;
       justify-content: space-between;
       gap: 16px;
@@ -793,43 +881,76 @@
     /* Scroll Reveal Animation */
     .reveal {
       opacity: 0;
-      transform: translateY(28px);
-      transition: opacity 0.85s var(--ease-editorial), transform 0.85s var(--ease-editorial);
+      transform: translateY(24px);
+      transition: opacity 0.8s var(--ease-editorial), transform 0.8s var(--ease-editorial);
     }
     .reveal.is-in {
       opacity: 1;
       transform: translateY(0);
     }
 
-    /* Responsive */
+    /* Tablet Breakpoint */
     @media (max-width: 1024px) {
       .header { grid-template-columns: auto 1fr; }
-      .header nav { justify-content: flex-end; gap: 24px; }
+      .header nav { justify-content: flex-end; gap: 22px; }
       .header-note { display: none; }
       .hero-title-wrap { grid-column: 1 / -1; }
-      .hero-side-rail { grid-column: 1 / -1; border-left: 0; border-top: 1px solid var(--hairline); padding: 20px 0 0; }
+      .hero-side-rail {
+        grid-column: 1 / -1;
+        border-left: 0;
+        border-top: 1px solid var(--hairline);
+        padding: 20px 0 0;
+      }
       .cap-accordion { flex-wrap: wrap; }
       .cap-card { flex: 1 1 calc(50% - 14px); }
       .pov-title { position: static; grid-column: 1 / -1; }
       .pov-body { grid-column: 1 / -1; }
     }
 
-    @media (max-width: 680px) {
+    /* Mobile Breakpoint (< 768px) */
+    @media (max-width: 767px) {
+      :root {
+        --header-h: 76px;
+      }
+
       .cursor-pill { display: none; }
-      .header { min-height: 84px; grid-template-columns: 1fr auto; }
-      .logo img, .header.is-scrolled .logo img { height: 64px; }
+
+      .header {
+        min-height: 76px;
+        padding: 10px var(--pad);
+        grid-template-columns: 1fr auto;
+        gap: 12px;
+      }
+
+      .logo img,
+      .header.is-scrolled .logo img {
+        height: 46px;
+      }
+
       .menu-toggle {
-        display: flex;
+        display: inline-flex;
         flex-direction: column;
+        align-items: center;
         justify-content: center;
         gap: 6px;
-        width: 42px;
-        height: 42px;
-        background: none;
-        border: 0;
+        width: 44px;
+        height: 44px;
+        padding: 0;
+        background: transparent;
+        border: 1px solid var(--hairline-strong);
+        border-radius: 6px;
         cursor: pointer;
+        flex-shrink: 0;
       }
-      .menu-toggle i { display: block; width: 24px; height: 1.5px; background: var(--ink); }
+
+      .menu-toggle i {
+        display: block;
+        width: 20px;
+        height: 1.5px;
+        background: var(--ink);
+        transition: transform 0.25s ease, opacity 0.25s ease;
+      }
+
       .header nav {
         display: none;
         position: absolute;
@@ -837,27 +958,163 @@
         left: 0;
         right: 0;
         background: var(--bg);
-        padding: 24px var(--pad);
-        border-bottom: 1px solid var(--hairline);
+        padding: 16px var(--pad) 24px;
+        border-bottom: 1px solid var(--hairline-strong);
         flex-direction: column;
+        align-items: stretch;
+        gap: 4px;
+        box-shadow: 0 12px 28px rgba(18, 19, 18, 0.08);
+      }
+
+      .header nav.is-open { display: flex; }
+
+      .header nav a {
+        min-height: 44px;
+        padding: 10px 4px;
+        font-size: 15px;
+        justify-content: space-between;
+        border-bottom: 1px solid var(--hairline);
+      }
+
+      .header nav a::after {
+        bottom: 0;
+      }
+
+      .hero {
+        min-height: auto;
+        padding-top: 22px;
+        padding-bottom: 32px;
+        gap: 24px;
+      }
+
+      .hero h1 {
+        font-size: clamp(38px, 11vw, 56px);
+        line-height: 0.96;
+        letter-spacing: -0.045em;
+      }
+
+      .hero-grid {
+        margin: 24px 0 18px;
+        gap: 20px;
+      }
+
+      .hero-bottom {
+        padding-top: 20px;
         gap: 18px;
       }
-      .header nav.is-open { display: flex; }
-      .lead, .hero-cta-cell, .work-col-main, .work-col-side, .contact-left, .contact-right { grid-column: 1 / -1; }
-      .hero-cta-cell { justify-content: flex-start; margin-top: 20px; }
-      .work-col-side { margin-top: 24px; }
-      .cap-card { flex: 1 1 100%; }
-      .index-row { grid-template-columns: 1fr auto; gap: 8px; }
-      .index-num, .index-row p { grid-column: 1 / -1; }
-      .footer { grid-template-columns: 1fr; }
-      .footer-links { justify-content: flex-start; }
-      .footer-bottom { flex-direction: column; }
+
+      .lead,
+      .hero-cta-cell,
+      .work-col-main,
+      .work-col-side,
+      .contact-left,
+      .contact-right {
+        grid-column: 1 / -1;
+      }
+
+      .hero-cta-cell {
+        justify-content: flex-start;
+        margin-top: 4px;
+      }
+
+      .circle-link {
+        width: 104px;
+        height: 104px;
+      }
+
+      .cap-accordion {
+        flex-direction: column;
+        min-height: 0;
+        gap: 12px;
+      }
+
+      .cap-card {
+        flex: none;
+        width: 100%;
+        padding: 22px 20px;
+      }
+
+      .cap-accordion:hover .cap-card { opacity: 1; }
+      .cap-accordion .cap-card:hover { flex: none; }
+
+      .work-col-side { margin-top: 8px; }
+
+      .work-col-main .project-frame,
+      .work-col-side .project-frame {
+        min-height: 280px;
+        aspect-ratio: 4 / 3;
+        padding: 20px;
+      }
+
+      .frame-title {
+        font-size: clamp(28px, 8vw, 40px);
+      }
+
+      .index-row {
+        grid-template-columns: 1fr auto;
+        gap: 6px 12px;
+        padding: 20px 8px;
+      }
+
+      .index-row:hover {
+        transform: none;
+      }
+
+      .index-num {
+        grid-column: 1 / 2;
+      }
+
+      .index-arrow {
+        grid-column: 2 / 3;
+        grid-row: 1 / 2;
+        justify-self: end;
+      }
+
+      .index-row h3 {
+        grid-column: 1 / -1;
+        font-size: 20px;
+      }
+
+      .index-row p {
+        grid-column: 1 / -1;
+      }
+
+      .statement p {
+        font-size: clamp(30px, 8.8vw, 44px);
+        line-height: 1.06;
+        margin-top: 24px;
+      }
+
+      .contact-band h2 {
+        font-size: clamp(38px, 11vw, 56px);
+        line-height: 0.98;
+      }
+
+      .footer {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        padding-top: 36px;
+      }
+
+      .footer .logo img {
+        height: 54px;
+      }
+
+      .footer-links {
+        justify-content: flex-start;
+        gap: 8px 20px;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        gap: 8px;
+      }
     }
   </style>
 </head>
 <body id="top">
 
-<div class="cursor-pill" id="cursorPill" aria-hidden="true">VIEW ↗</div>
+<div class="cursor-pill" id="cursorPill" aria-hidden="true">VIEW <span class="arrow-icon">↗</span></div>
 
 <header class="header" id="siteHeader">
   <a class="logo" href="index.html" aria-label="CIV Communications home">
@@ -870,9 +1127,9 @@
     <a class="active" href="index.html">Home</a>
     <a href="about.html">About</a>
     <a href="work.html">Work</a>
-    <a href="contact.html">Contact <span aria-hidden="true">↗</span></a>
+    <a href="contact.html">Contact <span class="arrow-icon" aria-hidden="true">↗</span></a>
   </nav>
-  <span class="header-note mono"><span class="status-dot"></span>· Vietnam / Global</span>
+  <span class="header-note mono"><span class="status-dot"></span> Independent by design · Vietnam / Global</span>
   <div class="scroll-progress" id="scrollProgress"></div>
 </header>
 
@@ -885,7 +1142,7 @@
 
     <div class="hero-grid">
       <div class="hero-title-wrap">
-        <h1>Find the<br><span class="outline-word">Core.</span> <span class="lime-word">Identify<br>the Insight.</span><br>Create the <span class="accent-word">Value.</span></h1>
+        <h1>Find the<br><span class="outline-word">Core.</span> <span class="insight-highlight">Identify<br>the Insight.</span><br>Create the <span class="accent-word">Value.</span></h1>
       </div>
       <aside class="hero-side-rail">
         <p>Independent marketing, communication and experience partner structured for clarity before creativity.</p>
@@ -898,7 +1155,7 @@
       <div class="hero-cta-cell">
         <a class="circle-link" id="magneticBtn" href="work.html" aria-label="Explore our work">
           <span>Explore<br>the work</span>
-          <b aria-hidden="true">↘</b>
+          <span class="arrow-icon" aria-hidden="true">↘</span>
         </a>
       </div>
     </div>
@@ -929,7 +1186,7 @@
       <div class="pov-body">
         <p class="large-copy">We look beyond the brief to understand what really needs to change.</p>
         <p>CIV is an independent marketing, communications and experience agency helping businesses solve complex challenges through research-led strategy, creative development and end-to-end execution.</p>
-        <a class="arrow-link" href="about.html">More about CIV <b aria-hidden="true">↗</b></a>
+        <a class="arrow-link" href="about.html">More about CIV <span class="arrow-icon" aria-hidden="true">↗</span></a>
       </div>
     </div>
   </section>
@@ -941,7 +1198,7 @@
     </div>
     <div class="head-split">
       <h2 class="editorial-h2">Thinking that<br>moves into <em>action.</em></h2>
-      <a class="arrow-link" href="about.html#capabilities">Explore capabilities <b aria-hidden="true">↗</b></a>
+      <a class="arrow-link" href="about.html#capabilities">Explore capabilities <span class="arrow-icon" aria-hidden="true">↗</span></a>
     </div>
     <div class="cap-accordion">
       <a class="cap-card" href="about.html#capabilities">
@@ -950,7 +1207,7 @@
           <h3>Marketing<br>&amp; Strategy</h3>
           <p class="cap-summary">Sharp commercial framing, audience insight and clear growth direction.</p>
         </div>
-        <span class="cap-foot mono">Commercial Framing. Audience Insights. Growth Playbook <b aria-hidden="true">↗</b></span>
+        <span class="cap-foot mono"><span>Commercial Framing. Audience Insights. Growth Playbook</span> <span class="arrow-icon" aria-hidden="true">↗</span></span>
       </a>
       <a class="cap-card cap-dark" href="about.html#capabilities">
         <div>
@@ -958,7 +1215,7 @@
           <h3>Brand &amp;<br>Communication</h3>
           <p class="cap-summary">Distinctive positioning, editorial voice and cohesive brand systems.</p>
         </div>
-        <span class="cap-foot mono">Sharp Positioning. Cohesive Brand Systems. Integrated Campaigns <b aria-hidden="true">↗</b></span>
+        <span class="cap-foot mono"><span>Sharp Positioning. Cohesive Brand Systems. Integrated Campaigns</span> <span class="arrow-icon" aria-hidden="true">↗</span></span>
       </a>
       <a class="cap-card cap-lime" href="about.html#capabilities">
         <div>
@@ -966,7 +1223,7 @@
           <h3>Events &amp;<br>Experiences</h3>
           <p class="cap-summary">High-touch live gatherings, leadership forums and spatial moments.</p>
         </div>
-        <span class="cap-foot mono">Flagship Events. Brand Spaces. Live Activations <b aria-hidden="true">↗</b></span>
+        <span class="cap-foot mono"><span>Flagship Events. Brand Spaces. Live Activations</span> <span class="arrow-icon" aria-hidden="true">↗</span></span>
       </a>
       <a class="cap-card cap-photo" href="about.html#capabilities">
         <div>
@@ -974,7 +1231,7 @@
           <h3>Digital<br>Solutions</h3>
           <p class="cap-summary">Purpose-built digital touchpoints, web experiences and connected journeys.</p>
         </div>
-        <span class="cap-foot mono">Web & UX. Event Tech. Growth Automation <b aria-hidden="true">↗</b></span>
+        <span class="cap-foot mono"><span>Web &amp; UX. Event Tech. Growth Automation</span> <span class="arrow-icon" aria-hidden="true">↗</span></span>
       </a>
     </div>
   </section>
@@ -1001,7 +1258,7 @@
             <h3>Leadership Experience</h3>
             <p class="mono">Event strategy / Experience design / Production</p>
           </div>
-          <span class="mono" aria-hidden="true">01 ↗</span>
+          <span class="mono" aria-hidden="true">01 <span class="arrow-icon">↗</span></span>
         </div>
       </a>
 
@@ -1017,61 +1274,63 @@
             <h3>Brand &amp; Communication</h3>
             <p class="mono">Positioning / Content / Creative</p>
           </div>
-          <span class="mono" aria-hidden="true">02 ↗</span>
+          <span class="mono" aria-hidden="true">02 <span class="arrow-icon">↗</span></span>
         </div>
       </a>
     </div>
     <div class="work-footer-bar">
       <span class="mono">A WORK IN PROGRESS — BUILT ON PURPOSE</span>
-      <a class="pill-btn" href="work.html">View all work <b aria-hidden="true">↗</b></a>
+      <a class="pill-btn" href="work.html"><span>View all work</span> <span class="arrow-icon" aria-hidden="true">↗</span></a>
     </div>
   </section>
+
   <section class="section-block pad reveal">
     <div class="section-header-row mono">
       <span class="num">04</span>
       <span>PRACTICE INDEX</span>
     </div>
-    <div class="head-split">
-      <h2 class="editorial-h2">Structured for<br>real <em>momentum.</em></h2>
-      <p>How CIV connects strategic diagnosis with creative and experiential craft across regional and global markets.</p>
-    </div>
     <div class="index-list">
-      <a class="index-row" href="work.html">
+      <a class="index-row" href="about.html">
         <span class="index-num mono">01</span>
-        <h3> Find the Core</h3>
-        <p>Understand the business, audience, market and the real problem to solve.</p>
-        <span class="index-arrow mono" aria-hidden="true">↗</span>
+        <h3>Find the Core</h3>
+        <p>Diagnose business tension, market reality and what truly moves the needle.</p>
+        <span class="index-arrow" aria-hidden="true"><span class="arrow-icon">↗</span></span>
+      </a>
+      <a class="index-row" href="about.html">
+        <span class="index-num mono">02</span>
+        <h3><span class="insight-highlight">Identify the Insight</span></h3>
+        <p>Uncover human truth and commercial leverage behind every brief.</p>
+        <span class="index-arrow" aria-hidden="true"><span class="arrow-icon">↗</span></span>
       </a>
       <a class="index-row" href="work.html">
-        <span class="index-num mono">02</span>
-        <h3>Identify the Insight</h3>
-        <p>Turn evidence and observations into a focused strategy, priorities and direction.</p>
-        <span class="index-arrow mono" aria-hidden="true">↗</span>
-      </a>
-      <a class="index-row" href="about.html#capabilities">
         <span class="index-num mono">03</span>
-        <h3>Create the value</h3>
-        <p>Execute with care, measure what matters and deliver what fits you best.</p>
-        <span class="index-arrow mono" aria-hidden="true">↗</span>
+        <h3>Create the Value</h3>
+        <p>Translate strategy into brand systems, live events and digital touchpoints.</p>
+        <span class="index-arrow" aria-hidden="true"><span class="arrow-icon">↗</span></span>
+      </a>
+      <a class="index-row" href="contact.html">
+        <span class="index-num mono">04</span>
+        <h3>Partner With Us</h3>
+        <p>Direct senior collaboration from strategy framing to on-site execution.</p>
+        <span class="index-arrow" aria-hidden="true"><span class="arrow-icon">↗</span></span>
       </a>
     </div>
   </section>
 
   <section class="statement pad reveal">
-    <span class="eyebrow mono">THE WAY WE WORK</span>
-    <p>Clarity before creativity.<br><em>Value beyond visibility.</em></p>
-    <span class="statement-watermark" aria-hidden="true">CIV<span>.</span></span>
+    <span class="eyebrow mono">CLARITY BEFORE CREATIVITY · VALUE BEYOND VISIBILITY</span>
+    <p>Clarity before creativity.<br>Value beyond <em>visibility.</em></p>
+    <div class="statement-watermark" aria-hidden="true">C<span>I</span>V</div>
   </section>
 
   <section class="contact-band pad reveal">
     <div class="contact-left">
-      <span class="eyebrow mono">HAVE A CHALLENGE?</span>
-      <h2>Let's find<br>its <em>core.</em></h2>
+      <span class="eyebrow mono">START A CONVERSATION</span>
+      <h2>Let’s build<br>something <em>real.</em></h2>
     </div>
     <div class="contact-right">
-      <p>Bring us the question, the ambition or the problem. We’ll start from there.</p>
-      <a class="pill-btn pill-light" href="contact.html">Start a conversation <b aria-hidden="true">↗</b></a>
-      <span class="mono">thuytr1911@gmail.com</span>
+      <p>Have a brief, an event in the pipeline, or a business question that needs sharp framing? Reach out directly.</p>
+      <a class="pill-btn pill-light" href="contact.html"><span>Get in touch</span> <span class="arrow-icon" aria-hidden="true">↗</span></a>
     </div>
   </section>
 </main>
@@ -1080,12 +1339,13 @@
   <a class="logo" href="index.html" aria-label="CIV Communications home">
     <img src="civ-logo-black.svg" alt="CIV Communications">
   </a>
-  <div class="footer-tag">Find the Core.<br>Identify the Insight.<br>Create the Value.</div>
+  <div class="footer-tag">Find the Core.<br><span class="insight-highlight">Identify the Insight.</span><br>Create the Value.</div>
   <div class="footer-links">
-    <a href="work.html">Work</a>
+    <a href="index.html">Home</a>
     <a href="about.html">About</a>
+    <a href="work.html">Work</a>
     <a href="contact.html">Contact</a>
-    <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+    <a href="#top">Back to top <span class="arrow-icon" aria-hidden="true">↑</span></a>
   </div>
   <div class="footer-bottom mono">
     <span>© 2026 CIV Communications</span>
@@ -1095,19 +1355,17 @@
 </footer>
 
 <script>
-  // 1. Smart Header Shrink & Reading Progress
   const header = document.getElementById('siteHeader');
   const progress = document.getElementById('scrollProgress');
   window.addEventListener('scroll', () => {
     const y = window.scrollY;
-    header.classList.toggle('is-scrolled', y > 60);
+    if (header) header.classList.toggle('is-scrolled', y > 60);
     const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-    if (maxScroll > 0) {
+    if (progress && maxScroll > 0) {
       progress.style.width = Math.min(100, (y / maxScroll) * 100) + '%';
     }
   }, { passive: true });
 
-  // 2. Mobile Menu Toggle
   const toggle = document.getElementById('menuToggle');
   const nav = document.getElementById('nav');
   if (toggle && nav) {
@@ -1116,9 +1374,14 @@
       toggle.setAttribute('aria-expanded', String(!open));
       nav.classList.toggle('is-open', !open);
     });
+    nav.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        toggle.setAttribute('aria-expanded', 'false');
+        nav.classList.remove('is-open');
+      });
+    });
   }
 
-  // 3. Scroll Reveal Observer
   const io = new IntersectionObserver((entries) => {
     entries.forEach((e) => {
       if (e.isIntersecting) {
@@ -1129,7 +1392,6 @@
   }, { threshold: 0.12 });
   document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
 
-  // 4. Custom Editorial Cursor Pill
   const cursor = document.getElementById('cursorPill');
   if (cursor && window.matchMedia('(pointer: fine)').matches) {
     window.addEventListener('mousemove', (e) => {
@@ -1140,20 +1402,6 @@
     document.querySelectorAll('[data-cursor="project"]').forEach((card) => {
       card.addEventListener('mouseenter', () => cursor.classList.add('is-project'));
       card.addEventListener('mouseleave', () => cursor.classList.remove('is-project'));
-    });
-  }
-
-  // 5. Magnetic Circle CTA
-  const mag = document.getElementById('magneticBtn');
-  if (mag && window.matchMedia('(pointer: fine)').matches) {
-    mag.addEventListener('mousemove', (e) => {
-      const r = mag.getBoundingClientRect();
-      const dx = (e.clientX - (r.left + r.width / 2)) * 0.25;
-      const dy = (e.clientY - (r.top + r.height / 2)) * 0.25;
-      mag.style.transform = `translate3d(${dx}px, ${dy}px, 0)`;
-    });
-    mag.addEventListener('mouseleave', () => {
-      mag.style.transform = 'translate3d(0, 0, 0)';
     });
   }
 </script>
