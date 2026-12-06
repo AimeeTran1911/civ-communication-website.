@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Instrument+Serif:ital@0;1&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20">
+  <link rel="stylesheet" href="styles.css?v=21">
 </head>
 <body id="top">
 
@@ -260,7 +260,7 @@
 
   // Images are placed directly in the same folder as work.html ("website/")
   const imgFolder = '';
-  const exts = ['.jpg', '.jpeg', '.png', '.webp', '.JPG', '.JPEG', '.PNG', '.WEBP'];
+  const exts = ['.JPEG', '.jpeg', '.JPG', '.jpg', '.PNG', '.png', '.WEBP', '.webp'];
 
   function buildImgUrl(baseName, ext) {
     return `${imgFolder}${encodeURIComponent(baseName + ext)}`;
@@ -274,7 +274,7 @@
       if (idx < exts.length) {
         imgEl.src = buildImgUrl(baseName, exts[idx]);
       } else if (typeof onFail === 'function') {
-        onFail(`${baseName}.jpg`);
+        onFail(`${baseName}.JPEG`);
       }
     });
   }
