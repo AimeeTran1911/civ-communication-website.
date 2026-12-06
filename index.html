@@ -299,10 +299,14 @@
     }
 
     .outline-word {
+      color: transparent;
+      -webkit-text-stroke: 1.5px var(--ink);
+    }
+
     .value-lime {
-  color: var(--acid);
-  -webkit-text-stroke: 1px var(--ink);
-}
+      color: #6b8e00;
+      -webkit-text-stroke: 0.75px var(--ink);
+    }
 
     .insight-highlight {
       color: var(--cobalt);
@@ -1340,7 +1344,7 @@
   <a class="logo" href="index.html" aria-label="CIV Communications home">
     <img src="civ-logo-black.svg" alt="CIV Communications">
   </a>
-  <div class="footer-tag">Find the Core.<br><span class="insight-highlight">Identify the Insight.</span><br>Create the Value.</div>
+  <div class="footer-tag">Find the Core.<br><span class="insight-highlight">Identify the Insight.</span><br>Create the <span class="value-lime">Value.</span></div>
   <div class="footer-links">
     <a href="index.html">Home</a>
     <a href="about.html">About</a>
