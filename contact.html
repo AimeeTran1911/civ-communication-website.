@@ -12,105 +12,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Instrument+Serif:ital@0;1&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=18">
+  <link rel="stylesheet" href="styles.css?v=26">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"ContactPage","name":"Contact CIV Communications","url":"https://www.civcommunications.ap.vn/contact.html","mainEntity":{"@type":"ProfessionalService","name":"CIV Communications","email":"civ.communications01@gmail.com","areaServed":"Worldwide"}}</script>
-  <style>
-    .toast-container {
-      position: fixed;
-      right: clamp(16px, 3vw, 32px);
-      bottom: clamp(16px, 3vw, 32px);
-      z-index: 200;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      max-width: min(420px, calc(100vw - 32px));
-      pointer-events: none;
-    }
-
-    .toast {
-      pointer-events: auto;
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 14px;
-      padding: 14px 16px;
-      border: 1px solid #121312;
-      background: #121312;
-      color: #f4f3ec;
-      box-shadow: 0 12px 32px rgba(18, 19, 18, 0.22);
-      transform: translateY(16px);
-      opacity: 0;
-      transition: transform 0.28s cubic-bezier(0.19, 1, 0.22, 1), opacity 0.28s ease;
-    }
-
-    .toast.is-visible {
-      transform: translateY(0);
-      opacity: 1;
-    }
-
-    .toast--success {
-      border-left: 4px solid #d8f256;
-    }
-
-    .toast--error {
-      border-left: 4px solid #ff5c4d;
-    }
-
-    .toast__body {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .toast__title {
-      font-family: 'DM Mono', monospace;
-      font-size: 10px;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: #d8f256;
-    }
-
-    .toast--error .toast__title {
-      color: #ff8a7a;
-    }
-
-    .toast__msg {
-      font-size: 13px;
-      line-height: 1.5;
-      color: #f4f3ec;
-      margin: 0;
-    }
-
-    .toast__close {
-      background: transparent;
-      border: 0;
-      color: rgba(244, 243, 236, 0.72);
-      font-family: 'DM Mono', monospace;
-      font-size: 11px;
-      cursor: pointer;
-      padding: 2px 4px;
-      line-height: 1;
-      flex-shrink: 0;
-    }
-
-    .toast__close:hover {
-      color: #ffffff;
-    }
-
-    .form-feedback.is-success {
-      color: #121312;
-      background: #d8f256;
-      padding: 8px 12px;
-      display: inline-block;
-    }
-
-    .form-feedback.is-error {
-      color: #ffffff;
-      background: #b8291d;
-      padding: 8px 12px;
-      display: inline-block;
-    }
-  </style>
 </head>
 <body id="top">
 
@@ -128,7 +31,7 @@
     <a href="index.html">Home</a>
     <a href="about.html">About</a>
     <a href="work.html">Work</a>
-    <a class="active" href="contact.html">Contact <span aria-hidden="true">↗</span></a>
+    <a class="active" href="contact.html">Contact <span class="arrow-icon" aria-hidden="true">↗</span></a>
   </nav>
   <span class="header-note mono"><span class="status-dot"></span> Independent by design · Vietnam / Global</span>
   <div class="scroll-progress" id="scrollProgress"></div>
@@ -217,7 +120,7 @@
           </div>
 
           <div class="form-actions">
-            <button class="pill-btn form-submit-btn" type="submit" id="submitBtn">Send inquiry <b aria-hidden="true">↗</b></button>
+            <button class="pill-btn form-submit-btn" type="submit" id="submitBtn">Send inquiry <b class="arrow-icon" aria-hidden="true">↗</b></button>
             <span class="mono" id="routingTargetLabel">Saved to Google Sheets &amp; notifies civ.communications01@gmail.com</span>
           </div>
           <p class="form-feedback mono" id="formFeedback" aria-live="polite"></p>
@@ -227,7 +130,7 @@
       <aside class="ledger-rail-col">
         <div class="mail-panel" data-cursor="project">
           <span class="mono">DIRECT EMAIL</span>
-          <a class="mail-panel-link" href="mailto:civ.communications01@gmail.com">civ.communications01@gmail.com <span aria-hidden="true">↗</span></a>
+          <a class="mail-panel-link" href="mailto:civ.communications01@gmail.com">civ.communications01@gmail.com <span class="arrow-icon" aria-hidden="true">↗</span></a>
           <div class="mail-panel-actions">
             <button class="copy-mail-btn mono" id="copyMailBtn" type="button" data-email="civ.communications01@gmail.com">Copy address</button>
             <span class="copy-status mono" id="copyStatus" aria-live="polite"></span>
@@ -263,7 +166,7 @@
     <a href="about.html">About</a>
     <a href="work.html">Work</a>
     <a href="contact.html">Contact</a>
-    <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+    <a href="#top">Back to top <span class="arrow-icon" aria-hidden="true">↑</span></a>
   </div>
   <div class="footer-bottom mono">
     <span>© 2026 CIV Communications</span>
@@ -399,7 +302,7 @@
     if (generalScopeGroup) {
       generalScopeGroup.style.display = isSummit ? 'none' : 'flex';
     }
-    submitBtn.innerHTML = (isSummit ? 'Submit summit request' : 'Send inquiry') + ' <b aria-hidden="true">↗</b>';
+    submitBtn.innerHTML = (isSummit ? 'Submit summit request' : 'Send inquiry') + ' <b class="arrow-icon" aria-hidden="true">↗</b>';
     saveDraft();
   }
 
@@ -531,4 +434,18 @@
         setFeedback('success', 'Inquiry sent. Recorded to sheet & email notification dispatched.');
         showToast('success', 'Inquiry Sent', 'Your inquiry has been submitted and notification sent.');
       } catch (err) {
-        set
+        setFeedback('error', 'Could not send right now. Your draft is safely saved in this browser.');
+        showToast(
+          'error',
+          'Submission Error',
+          'Network error occurred. Your draft is preserved so no data is lost.'
+        );
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalBtnHtml;
+      }
+    });
+  }
+</script>
+</body>
+</html>
