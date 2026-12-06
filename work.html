@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Instrument+Serif:ital@0;1&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=23">
+  <link rel="stylesheet" href="styles.css?v=25">
 </head>
 <body id="top">
 
@@ -264,13 +264,24 @@
     }, { passive: true });
   }
 
+  // Standalone work.html with project folders inside Website/ (e.g. Website/AEAS/AEAS-2.JPEG)
+  const rootFolder = 'Website/';
   const exts = ['.JPEG', '.jpeg', '.JPG', '.jpg', '.PNG', '.png', '.WEBP', '.webp'];
 
+  function encodePathSegments(pathStr) {
+    return (pathStr || '')
+      .split('/')
+      .filter(Boolean)
+      .map((seg) => encodeURIComponent(seg))
+      .join('/');
+  }
+
   function buildImgUrl(folder, baseName, ext) {
-    const cleanFolder = folder
-      ? folder.split('/').filter(Boolean).map(seg => encodeURIComponent(seg)).join('/') + '/'
-      : '';
-    return `${cleanFolder}${encodeURIComponent(baseName + ext)}`;
+    const rootPart = encodePathSegments(rootFolder);
+    const subPart = encodePathSegments(folder);
+    const prefixPath = [rootPart, subPart].filter(Boolean).join('/');
+    const filePart = encodeURIComponent(`${baseName}${ext}`);
+    return prefixPath ? `${prefixPath}/${filePart}` : filePart;
   }
 
   function loadWithFallback(imgEl, folder, baseName, onFail) {
@@ -281,7 +292,8 @@
       if (idx < exts.length) {
         imgEl.src = buildImgUrl(folder, baseName, exts[idx]);
       } else if (typeof onFail === 'function') {
-        onFail(`${folder || ''}${baseName}.JPEG`);
+        const readablePath = [rootFolder, folder].filter(Boolean).join('').replace(/\/+$/, '/');
+        onFail(`${readablePath}${baseName}.JPEG`);
       }
     });
   }
