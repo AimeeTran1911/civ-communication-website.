@@ -62,25 +62,31 @@
         </div>
 
         <form class="inquiry-form" id="inquiryForm" novalidate>
+          <!-- Honeypot field hidden from real users to catch automated spam bots -->
+          <div style="position: absolute; left: -9999px; opacity: 0; pointer-events: none;" aria-hidden="true">
+            <label for="website">Website</label>
+            <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+
           <div class="form-row-2">
             <div class="field-group">
               <label class="mono" for="clientName">FULL NAME *</label>
-              <input id="clientName" name="Name" type="text" placeholder="Your full name" required>
+              <input id="clientName" name="Name" type="text" maxlength="120" placeholder="Your full name" required>
             </div>
             <div class="field-group">
               <label class="mono" for="clientEmail">WORK EMAIL *</label>
-              <input id="clientEmail" name="Email" type="email" placeholder="name@company.com" required>
+              <input id="clientEmail" name="Email" type="email" maxlength="160" placeholder="name@company.com" required>
             </div>
           </div>
 
           <div class="form-row-2">
             <div class="field-group">
               <label class="mono" for="clientCompany">COMPANY / BRAND *</label>
-              <input id="clientCompany" name="Organization" type="text" placeholder="Company or organization" required>
+              <input id="clientCompany" name="Organization" type="text" maxlength="160" placeholder="Company or organization" required>
             </div>
             <div class="field-group">
               <label class="mono" for="clientRole">ROLE / TITLE</label>
-              <input id="clientRole" name="Role" type="text" placeholder="Founder, Director, Lead...">
+              <input id="clientRole" name="Role" type="text" maxlength="120" placeholder="Founder, Director, Lead...">
             </div>
           </div>
 
@@ -89,7 +95,7 @@
             <div class="form-row-2">
               <div class="field-group">
                 <label class="mono" for="summitPassType">PARTICIPATION ROLE</label>
-                <select id="summitPassType" name="Summit Participation">
+                <select id="summitPassType" name="Phone number">
                   <option value="Executive Delegate / Guest">Executive Delegate / Guest</option>
                   <option value="Speaker / Panelist">Speaker / Panelist</option>
                   <option value="Sponsor / Brand Partner">Sponsor / Brand Partner</option>
@@ -98,7 +104,7 @@
               </div>
               <div class="field-group">
                 <label class="mono" for="summitEdition">SUMMIT / EDITION</label>
-                <input id="summitEdition" name="Summit Edition" type="text" placeholder="Summit name, city or track">
+                <input id="summitEdition" name="Summit Edition" type="text" maxlength="160" placeholder="Summit name, city or track">
               </div>
             </div>
           </div>
@@ -116,7 +122,7 @@
 
           <div class="field-group">
             <label class="mono" for="clientMessage">CONTEXT, CHALLENGE OR GUEST NOTES *</label>
-            <textarea id="clientMessage" name="Message" rows="5" placeholder="Tell us what you are solving, guest notes or timeline..." required></textarea>
+            <textarea id="clientMessage" name="Message" rows="5" maxlength="3000" placeholder="Tell us what you are solving, guest notes or timeline..." required></textarea>
           </div>
 
           <div class="form-actions">
@@ -291,6 +297,12 @@
   const submitBtn = document.getElementById('submitBtn');
   let activeMode = 'general';
 
+  function updateSubmitButtonLabel() {
+    if (!submitBtn) return;
+    const isSummit = activeMode === 'summit';
+    submitBtn.innerHTML = (isSummit ? 'Submit summit request' : 'Send inquiry') + ' <b class="arrow-icon" aria-hidden="true">↗</b>';
+  }
+
   function setMode(mode) {
     activeMode = mode;
     const isSummit = mode === 'summit';
@@ -302,7 +314,7 @@
     if (generalScopeGroup) {
       generalScopeGroup.style.display = isSummit ? 'none' : 'flex';
     }
-    submitBtn.innerHTML = (isSummit ? 'Submit summit request' : 'Send inquiry') + ' <b class="arrow-icon" aria-hidden="true">↗</b>';
+    updateSubmitButtonLabel();
     saveDraft();
   }
 
@@ -313,6 +325,7 @@
 
   const form = document.getElementById('inquiryForm');
   const feedback = document.getElementById('formFeedback');
+  const websiteInput = document.getElementById('website');
   const nameInput = document.getElementById('clientName');
   const emailInput = document.getElementById('clientEmail');
   const companyInput = document.getElementById('clientCompany');
@@ -326,14 +339,15 @@
     return {
       submittedAt: new Date().toISOString(),
       track: activeMode === 'summit' ? 'Summit Guest & Partner' : 'General Brief',
-      name: nameInput.value.trim(),
-      email: emailInput.value.trim(),
-      organization: companyInput.value.trim(),
-      role: roleInput.value.trim() || 'N/A',
-      scopeOfWork: activeMode === 'general' ? scopeInput.value : 'N/A',
-      summitParticipation: activeMode === 'summit' ? summitPassInput.value : 'N/A',
-      summitEdition: activeMode === 'summit' ? (summitEditionInput.value.trim() || 'N/A') : 'N/A',
-      message: messageInput.value.trim()
+      name: nameInput.value.trim().slice(0, 120),
+      email: emailInput.value.trim().slice(0, 160),
+      organization: companyInput.value.trim().slice(0, 160),
+      role: (roleInput.value.trim() || 'N/A').slice(0, 120),
+      scopeOfWork: activeMode === 'general' ? String(scopeInput.value || '').slice(0, 300) : 'N/A',
+      summitParticipation: activeMode === 'summit' ? String(summitPassInput.value || '').slice(0, 160) : 'N/A',
+      summitEdition: activeMode === 'summit' ? (summitEditionInput.value.trim() || 'N/A').slice(0, 160) : 'N/A',
+      message: messageInput.value.trim().slice(0, 3000),
+      website: websiteInput ? websiteInput.value.trim() : ''
     };
   }
 
@@ -402,13 +416,23 @@
       e.preventDefault();
       const data = getPayload();
 
+      // Silent block if honeypot field was filled by a bot
+      if (data.website) {
+        clearDraft();
+        form.reset();
+        setMode('general');
+        setFeedback('success', 'Inquiry sent. Recorded to sheet & email notification dispatched.');
+        showToast('success', 'Inquiry Sent', 'Your inquiry has been submitted and notification sent.');
+        return;
+      }
+
       if (!data.name || !data.email || !data.organization || !data.message) {
         setFeedback('error', 'Please complete all required (*) fields before submitting.');
         showToast('error', 'Missing Required Fields', 'Fill in Name, Work Email, Company/Brand, and Notes.');
         return;
       }
 
-      const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email);
+      const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(data.email);
       if (!emailValid) {
         setFeedback('error', 'Please enter a valid work email address.');
         showToast('error', 'Invalid Email', 'Check your work email format and try again.');
@@ -416,33 +440,41 @@
       }
 
       saveDraft();
-      const originalBtnHtml = submitBtn.innerHTML;
       submitBtn.disabled = true;
       submitBtn.textContent = 'Sending...';
+      setFeedback('', '');
 
       try {
-        await fetch(FORM_ENDPOINT, {
+        const response = await fetch(FORM_ENDPOINT, {
           method: 'POST',
-          mode: 'no-cors',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify(data)
         });
+
+        if (!response.ok) {
+          throw new Error('Request failed');
+        }
+
+        const result = await response.json().catch(() => ({ ok: true }));
+        if (result.ok === false) {
+          throw new Error('Submission rejected');
+        }
 
         clearDraft();
         form.reset();
         setMode('general');
         setFeedback('success', 'Inquiry sent. Recorded to sheet & email notification dispatched.');
         showToast('success', 'Inquiry Sent', 'Your inquiry has been submitted and notification sent.');
-      } catch (err) {
+      } catch (_) {
         setFeedback('error', 'Could not send right now. Your draft is safely saved in this browser.');
         showToast(
           'error',
           'Submission Error',
-          'Network error occurred. Your draft is preserved so no data is lost.'
+          'Could not reach the desk right now. Your draft is preserved—please try again or email civ.communications01@gmail.com.'
         );
       } finally {
         submitBtn.disabled = false;
-        submitBtn.innerHTML = originalBtnHtml;
+        updateSubmitButtonLabel();
       }
     });
   }
