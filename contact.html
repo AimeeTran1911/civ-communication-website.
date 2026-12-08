@@ -79,13 +79,18 @@
             </div>
           </div>
 
+          <div class="field-group">
+            <label class="mono" for="clientPhone">PHONE NUMBER *</label>
+            <input id="clientPhone" name="Phone number" type="tel" maxlength="40" placeholder="+84 ..." required>
+          </div>
+
           <div class="form-row-2">
             <div class="field-group">
               <label class="mono" for="clientCompany">COMPANY / BRAND *</label>
               <input id="clientCompany" name="Organization" type="text" maxlength="160" placeholder="Company or organization" required>
             </div>
             <div class="field-group">
-              <label class="mono" for="clientRole">PHONE NUMBER</label>
+              <label class="mono" for="clientRole">ROLE</label>
               <input id="clientRole" name="Role" type="text" maxlength="120" placeholder="Founder, Director, Lead...">
             </div>
           </div>
@@ -328,6 +333,7 @@
   const websiteInput = document.getElementById('website');
   const nameInput = document.getElementById('clientName');
   const emailInput = document.getElementById('clientEmail');
+  const phoneInput = document.getElementById('clientPhone');
   const companyInput = document.getElementById('clientCompany');
   const roleInput = document.getElementById('clientRole');
   const scopeInput = document.getElementById('clientScope');
@@ -341,6 +347,7 @@
       track: activeMode === 'summit' ? 'Summit Guest & Partner' : 'General Brief',
       name: nameInput.value.trim().slice(0, 120),
       email: emailInput.value.trim().slice(0, 160),
+      phone: phoneInput.value.trim().slice(0, 40),
       organization: companyInput.value.trim().slice(0, 160),
       role: (roleInput.value.trim() || 'N/A').slice(0, 120),
       scopeOfWork: activeMode === 'general' ? String(scopeInput.value || '').slice(0, 300) : 'N/A',
@@ -357,6 +364,7 @@
         mode: activeMode,
         name: nameInput.value,
         email: emailInput.value,
+        phone: phoneInput.value,
         organization: companyInput.value,
         role: roleInput.value,
         scopeOfWork: scopeInput.value,
@@ -375,6 +383,7 @@
       const draft = JSON.parse(raw);
       if (draft.name) nameInput.value = draft.name;
       if (draft.email) emailInput.value = draft.email;
+      if (draft.phone) phoneInput.value = draft.phone;
       if (draft.organization) companyInput.value = draft.organization;
       if (draft.role) roleInput.value = draft.role;
       if (draft.scopeOfWork) scopeInput.value = draft.scopeOfWork;
@@ -403,7 +412,7 @@
 
   restoreDraft();
 
-  [nameInput, emailInput, companyInput, roleInput, scopeInput, summitPassInput, summitEditionInput, messageInput]
+  [nameInput, emailInput, phoneInput, companyInput, roleInput, scopeInput, summitPassInput, summitEditionInput, messageInput]
     .forEach((el) => {
       if (el) {
         el.addEventListener('input', saveDraft);
@@ -426,9 +435,9 @@
         return;
       }
 
-      if (!data.name || !data.email || !data.organization || !data.message) {
+      if (!data.name || !data.email || !data.phone || !data.organization || !data.message) {
         setFeedback('error', 'Please complete all required (*) fields before submitting.');
-        showToast('error', 'Missing Required Fields', 'Fill in Name, Work Email, Company/Brand, and Notes.');
+        showToast('error', 'Missing Required Fields', 'Fill in Name, Work Email, Phone Number, Company/Brand, and Notes.');
         return;
       }
 
