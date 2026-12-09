@@ -192,18 +192,28 @@
   }, { threshold: 0.12 });
   document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
 
-  const cursor = document.getElementById('cursorPill');
-  if (cursor && window.matchMedia('(pointer: fine)').matches) {
-    window.addEventListener('mousemove', (e) => {
-      cursor.classList.add('is-visible');
-      cursor.style.transform = `translate3d(${e.clientX + 14}px, ${e.clientY + 14}px, 0)`;
-    }, { passive: true });
+ (() => {
+  const pill = document.getElementById('cursorPill');
+  if (!pill || !window.matchMedia('(pointer: fine)').matches) return;
 
-    document.querySelectorAll('[data-cursor="project"]').forEach((card) => {
-      card.addEventListener('mouseenter', () => cursor.classList.add('is-project'));
-      card.addEventListener('mouseleave', () => cursor.classList.remove('is-project'));
-    });
-  }
+  const sel = 'a,button,[role="tab"],[role="button"],[data-cursor],[data-filter],.work-card,.project-tile,.index-row,.cap-card,.pill-btn,.circle-link,.arrow-link,.mode-tab,.copy-mail-btn,.drawer-photo-card';
+
+  document.addEventListener('mousemove', (e) => {
+    pill.classList.add('is-visible');
+    pill.style.transform = `translate3d(${e.clientX + 14}px, ${e.clientY + 14}px, 0)`;
+
+    const el = e.target instanceof Element ? e.target : null;
+    const hit = el && el.closest(sel) && !el.closest('input,textarea,select');
+
+    pill.classList.toggle('is-active', Boolean(hit));
+    pill.textContent = hit ? 'VIEW' : '';
+  }, { passive: true });
+
+  document.addEventListener('mouseleave', () => {
+    pill.classList.remove('is-visible', 'is-active');
+    pill.textContent = '';
+  });
+})();
 </script>
 </body>
 </html>
