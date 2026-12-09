@@ -63,7 +63,7 @@
         data-scope="Production | Media | On-site Execution"
         data-folder="AEAS/"
         data-prefix="AEAS-"
-        data-count="4"
+        data-count="4">
         <div class="work-card-media" data-cover>
           <span class="work-card-badge mono">01 / 04 PHOTOS</span>
         </div>
@@ -80,7 +80,7 @@
         data-scope="Media | On-site Execution"
         data-folder="Brand. Story. AI/"
         data-prefix="BRAND. STORY. AI-"
-        data-count="8"
+        data-count="8">
         <div class="work-card-media" data-cover>
           <span class="work-card-badge mono">02 / 08 PHOTOS</span>
         </div>
@@ -97,7 +97,7 @@
         data-scope="Production | On-site Execution"
         data-folder="Chelsea Watch Party/"
         data-prefix="Chelsea-2024-"
-        data-count="11"
+        data-count="11">
         <div class="work-card-media" data-cover>
           <span class="work-card-badge mono">03 / 11 PHOTOS</span>
         </div>
@@ -114,7 +114,7 @@
         data-scope="Conceptualization | Design | Production"
         data-folder="2025 Tet Decoration/"
         data-prefix="2025-Tet Deco-"
-        data-count="4"
+        data-count="4">
         <div class="work-card-media" data-cover>
           <span class="work-card-badge mono">04 / 04 PHOTOS</span>
         </div>
@@ -131,7 +131,7 @@
         data-scope="Conceptualization | Design | End-to-End Event Management | Production | Media | On-site Execution"
         data-folder="2024 Lighting Ceremony/"
         data-prefix="Lighting-Ceremony-"
-        data-count="8"
+        data-count="8">
         <div class="work-card-media" data-cover>
           <span class="work-card-badge mono">05 / 08 PHOTOS</span>
         </div>
@@ -148,7 +148,7 @@
         data-scope="Conceptualization | Design | End-to-End Event Management | Production | Media | On-site Execution"
         data-folder="ORSN 7th Birthday Party/"
         data-prefix="ORSN-7th-Birthday-Party-"
-        data-count="8"
+        data-count="8">
         <div class="work-card-media" data-cover>
           <span class="work-card-badge mono">06 / 08 PHOTOS</span>
         </div>
@@ -175,7 +175,7 @@
       </div>
 
       <div class="drawer-meta-strip mono">
-        <span id="drawerRange">AEAS-1 to AEAS-4</span>
+        <span id="drawerRange"></span>
         <span id="drawerCount">04 PHOTOS</span>
       </div>
 
@@ -218,9 +218,9 @@
   const progress = document.getElementById('scrollProgress');
   window.addEventListener('scroll', () => {
     const y = window.scrollY;
-    header.classList.toggle('is-scrolled', y > 60);
+    if (header) header.classList.toggle('is-scrolled', y > 60);
     const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-    if (maxScroll > 0) {
+    if (progress && maxScroll > 0) {
       progress.style.width = Math.min(100, (y / maxScroll) * 100) + '%';
     }
   }, { passive: true });
@@ -246,16 +246,40 @@
   document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
 
   const cursor = document.getElementById('cursorPill');
-  function attachHoverCursor(el) {
-    if (!cursor || !window.matchMedia('(pointer: fine)').matches || !el) return;
-    el.addEventListener('mouseenter', () => cursor.classList.add('is-project'));
-    el.addEventListener('mouseleave', () => cursor.classList.remove('is-project'));
-  }
   if (cursor && window.matchMedia('(pointer: fine)').matches) {
+    const interactiveSelector = [
+      'a[href]',
+      'button',
+      '[role="tab"]',
+      '[data-cursor]',
+      '.work-card',
+      '.project-tile',
+      '.index-row',
+      '.cap-card',
+      '.drawer-photo-card'
+    ].join(',');
+
     window.addEventListener('mousemove', (e) => {
       cursor.classList.add('is-visible');
       cursor.style.transform = `translate3d(${e.clientX + 14}px, ${e.clientY + 14}px, 0)`;
+
+      const el = e.target instanceof Element ? e.target : e.target && e.target.parentElement;
+      const isFormField = el ? Boolean(el.closest('input, textarea, select')) : false;
+      const isInteractive = el ? Boolean(el.closest(interactiveSelector)) : false;
+
+      if (isInteractive && !isFormField) {
+        cursor.classList.add('is-active');
+        cursor.textContent = 'VIEW';
+      } else {
+        cursor.classList.remove('is-active');
+        cursor.textContent = '';
+      }
     }, { passive: true });
+
+    document.addEventListener('mouseleave', () => {
+      cursor.classList.remove('is-visible', 'is-active');
+      cursor.textContent = '';
+    });
   }
 
   // Standalone work.html with project folders inside Website/ (e.g. Website/AEAS/AEAS-2.JPEG)
@@ -339,18 +363,20 @@
     const count = parseInt(card.getAttribute('data-count'), 10) || 0;
     const rangeLabel = card.getAttribute('data-range-label') || '';
 
-    drawerKicker.textContent = `PROJECT ${num}`;
-    drawerTitle.textContent = title;
-    drawerScope.textContent = scope;
-    drawerRange.textContent = rangeLabel;
-    drawerCount.textContent = `${String(count).padStart(2, '0')} PHOTOS`;
-    drawerGallery.innerHTML = '';
+    if (drawerKicker) drawerKicker.textContent = `PROJECT ${num}`;
+    if (drawerTitle) drawerTitle.textContent = title;
+    if (drawerScope) drawerScope.textContent = scope;
+    if (drawerRange) {
+      drawerRange.textContent = rangeLabel;
+      drawerRange.style.display = rangeLabel ? '' : 'none';
+    }
+    if (drawerCount) drawerCount.textContent = `${String(count).padStart(2, '0')} PHOTOS`;
+    if (drawerGallery) drawerGallery.innerHTML = '';
 
     for (let i = 1; i <= count; i++) {
       const fileBase = `${prefix}${i}`;
       const item = document.createElement('figure');
       item.className = 'drawer-photo-card';
-      attachHoverCursor(item);
 
       const img = document.createElement('img');
       img.loading = 'lazy';
@@ -373,12 +399,14 @@
         }
       });
 
-      drawerGallery.appendChild(item);
+      if (drawerGallery) drawerGallery.appendChild(item);
     }
 
-    drawer.classList.add('is-open');
-    drawer.setAttribute('aria-hidden', 'false');
-    document.body.style.overflow = 'hidden';
+    if (drawer) {
+      drawer.classList.add('is-open');
+      drawer.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    }
   }
 
   if (drawerClose) drawerClose.addEventListener('click', closeDrawer);
@@ -398,7 +426,6 @@
 
   // Render image #1 as cover on each project card
   document.querySelectorAll('.work-card').forEach((card) => {
-    attachHoverCursor(card);
     const folder = card.getAttribute('data-folder') || '';
     const prefix = card.getAttribute('data-prefix');
     const title = card.getAttribute('data-title') || '';
