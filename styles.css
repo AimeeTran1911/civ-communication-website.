@@ -97,10 +97,10 @@ textarea {
   width: 12px;
   height: 12px;
   border-radius: 999px;
-  background: var(--cobalt);
-  color: var(--ink);
+  background: var(--cobalt, #2448d8);
+  color: var(--ink, #121312);
   pointer-events: none;
-  z-index: 999;
+  z-index: 9999;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -122,14 +122,14 @@ textarea {
 }
 
 .cursor-pill.is-active {
-  width: auto;
+  width: auto !important;
   min-width: 72px;
-  height: 34px;
+  height: 34px !important;
   padding: 0 14px;
-  background: var(--acid);
-  color: var(--ink);
-  border: 1px solid var(--ink);
-  border-radius: 10px;
+  background: var(--acid, #d8f256) !important;
+  color: var(--ink, #121312) !important;
+  border: 1px solid var(--ink, #121312);
+  border-radius: 10px !important;
 }
 
 /* Unified Sticky Editorial Header */
