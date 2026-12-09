@@ -12,7 +12,234 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Instrument+Serif:ital@0;1&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=25">
+  <link rel="stylesheet" href="styles.css?v=28">
+  <style>
+    .cursor-pill {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 12px;
+      height: 12px;
+      border-radius: 999px;
+      background: #2448d8;
+      color: #121312;
+      pointer-events: none;
+      z-index: 9999;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+      font: 600 10px/1 'DM Mono', monospace;
+      letter-spacing: 0.08em;
+      transform: translate3d(-100px, -100px, 0);
+      transition: width 0.25s cubic-bezier(0.19, 1, 0.22, 1),
+                  height 0.25s cubic-bezier(0.19, 1, 0.22, 1),
+                  padding 0.25s cubic-bezier(0.19, 1, 0.22, 1),
+                  background 0.2s ease,
+                  border-radius 0.2s ease,
+                  opacity 0.2s ease;
+      opacity: 0;
+    }
+
+    .cursor-pill.is-visible {
+      opacity: 1;
+    }
+
+    .cursor-pill.is-active {
+      width: auto !important;
+      min-width: 72px !important;
+      height: 34px !important;
+      padding: 0 14px !important;
+      background: #d8f256 !important;
+      color: #121312 !important;
+      border: 1px solid #121312 !important;
+      border-radius: 10px !important;
+    }
+
+    .project-drawer-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 18px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid rgba(18, 19, 18, 0.14);
+    }
+
+    .drawer-kicker {
+      color: #2448d8;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .drawer-title {
+      margin: 0 0 8px;
+      font: 700 clamp(24px, 3vw, 40px)/1.08 'Manrope', sans-serif;
+      letter-spacing: -0.04em;
+    }
+
+    .drawer-scope {
+      margin: 0;
+      color: #585951;
+      line-height: 1.5;
+    }
+
+    .drawer-meta-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+      color: #585951;
+    }
+
+    .drawer-gallery {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .drawer-photo-card {
+      margin: 0;
+      background: #eae8df;
+      border: 1px solid rgba(18, 19, 18, 0.18);
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .drawer-photo-card img {
+      width: 100%;
+      height: auto;
+      max-height: 360px;
+      object-fit: contain;
+      background: #121312;
+      display: block;
+    }
+
+    .drawer-photo-card figcaption {
+      color: #121312;
+      word-break: break-word;
+    }
+
+    .photo-zoom {
+      position: fixed;
+      inset: 0;
+      z-index: 250;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .photo-zoom.is-open {
+      display: flex;
+    }
+
+    .photo-zoom-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(18, 19, 18, 0.88);
+    }
+
+    .photo-zoom-box {
+      position: relative;
+      z-index: 2;
+      width: min(980px, 100%);
+      max-height: 92svh;
+      background: #121312;
+      color: #f4f3ec;
+      border: 1px solid rgba(244, 243, 236, 0.25);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .photo-zoom-box img {
+      width: auto;
+      max-width: 100%;
+      max-height: 72svh;
+      object-fit: contain;
+      display: block;
+    }
+
+    .photo-zoom-caption {
+      color: rgba(244, 243, 236, 0.85);
+      text-align: center;
+      word-break: break-word;
+    }
+
+    @media (max-width: 767px) {
+      .project-drawer {
+        padding: 10px !important;
+      }
+
+      .project-drawer-panel {
+        width: 100% !important;
+        max-height: 92svh !important;
+        padding: 16px 14px 20px !important;
+      }
+
+      .project-drawer-header {
+        flex-direction: column-reverse;
+        align-items: stretch;
+        gap: 12px;
+        padding-bottom: 14px;
+        margin-bottom: 14px;
+      }
+
+      .project-drawer-header .drawer-close {
+        align-self: flex-end;
+        min-height: 38px;
+        padding: 6px 12px;
+      }
+
+      .drawer-title {
+        font-size: 22px;
+        margin-bottom: 6px;
+      }
+
+      .drawer-gallery {
+        grid-template-columns: 1fr !important;
+        gap: 14px !important;
+      }
+
+      .drawer-photo-card {
+        padding: 8px;
+        gap: 8px;
+      }
+
+      .drawer-photo-card img {
+        max-height: 54svh !important;
+        width: 100% !important;
+        object-fit: contain !important;
+        background: #121312;
+      }
+
+      .photo-zoom {
+        padding: 10px;
+      }
+
+      .photo-zoom-box {
+        padding: 12px;
+        max-height: 90svh;
+      }
+
+      .photo-zoom-box img {
+        max-height: 64svh !important;
+        width: 100% !important;
+        object-fit: contain !important;
+      }
+
+      .work-card-media img {
+        object-fit: cover;
+      }
+    }
+  </style>
 </head>
 <body id="top">
 
